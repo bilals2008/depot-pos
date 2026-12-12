@@ -1,0 +1,12 @@
+{"fn":"processReturn","args":[{"saleId":"sale-2","returnedItems":[{"id":"prod-c","quantity":1}],"returnMode":"cash","reason":"Damaged"}]}
+{"fn":"processReturn","args":[{"saleId":"sale-4","returnedItems":[{"id":"prod-e","quantity":1}],"exchangeItems":[{"id":"prod-a","quantity":1}],"returnMode":"exchange","reason":"Wrong size"}]}
+{"fn":"processReturn","args":[{"saleId":"sale-1","returnedItems":[{"id":"prod-a","quantity":2},{"id":"prod-b","quantity":2}],"returnMode":"cash","reason":"Customer changed mind"}]}
+{"fn":"processReturn","args":[{"saleId":"sale-3","returnedItems":[],"exchangeItems":[{"id":"prod-c","quantity":1},{"id":"prod-d","quantity":2}],"returnMode":"exchange","reason":"Bulk swap"}]}
+{"fn":"processReturn","args":[{"saleId":"sale-5","returnedItems":[{"id":"prod-ghost","quantity":4}],"returnMode":"cash","reason":"Missing product"}]}
+{"fn":"processReturn","args":[{"saleId":"sale-404","returnedItems":[{"id":"prod-a","quantity":1}],"returnMode":"cash","reason":"Unknown sale"}]}
+{"fn":"processReturn","args":[{"saleId":"sale-2","returnedItems":[{"id":"prod-a","quantity":1}],"returnMode":"exchange","reason":"No exchange items"}]}
+{"fn":"processReturn","args":[{"saleId":"sale-2","returnedItems":[{"id":"prod-a","quantity":1}],"exchangeItems":[],"returnMode":"exchange","reason":"Empty exchange"}]}
+{"fn":"processReturn","args":[{"saleId":"sale-4","returnedItems":[],"returnMode":"cash","reason":""}]}
+{"fn":"processReturn","args":[{"saleId":"sale-3","returnedItems":[{"id":"prod-a","quantity":0}],"returnMode":"cash","reason":"Zero quantity"}]}
+{"fn":"processReturn","args":[{"saleId":"sale-1","returnedItems":[{"id":"prod-d","quantity":3}],"exchangeItems":[{"id":"prod-e","quantity":2}],"returnMode":"exchange","reason":"خریدار نے واپس کیا ✏️"}]}
+{"fn":"processReturn","args":[{"saleId":"sale-2","returnedItems":[{"id":"prod-c","quantity":5}],"returnMode":"cash","reason":"Restock beyond zero"}]}

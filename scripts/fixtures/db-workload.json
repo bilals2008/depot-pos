@@ -1,0 +1,1336 @@
+{
+  "workload": "db-workload",
+  "clockStartUtc": "2026-01-01T09:00:00.000Z",
+  "clockStepMs": 1000,
+  "cases": [
+    {
+      "case": "add_product_a",
+      "ok": true,
+      "value": {
+        "success": true
+      }
+    },
+    {
+      "case": "add_product_b",
+      "ok": true,
+      "value": {
+        "success": true
+      }
+    },
+    {
+      "case": "add_product_c",
+      "ok": true,
+      "value": {
+        "success": true
+      }
+    },
+    {
+      "case": "add_product_d",
+      "ok": true,
+      "value": {
+        "success": true
+      }
+    },
+    {
+      "case": "add_product_a_duplicate_id",
+      "ok": false,
+      "error": "UNIQUE constraint failed: products.barcode"
+    },
+    {
+      "case": "get_all_products_after_seed",
+      "ok": true,
+      "value": [
+        {
+          "id": "prod-d",
+          "name": "Ruler 12in",
+          "barcode": "1000004",
+          "price": 40,
+          "stock": 5,
+          "category": "Stationery",
+          "createdAt": "2026-01-01T09:00:09.000Z",
+          "updatedAt": "2026-01-01T09:00:10.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null,
+          "deletedAt": null
+        },
+        {
+          "id": "prod-c",
+          "name": "Glue Stick",
+          "barcode": "1000003",
+          "price": 75,
+          "stock": 2,
+          "category": "Crafts",
+          "createdAt": "2026-01-01T09:00:06.000Z",
+          "updatedAt": "2026-01-01T09:00:07.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null,
+          "deletedAt": null
+        },
+        {
+          "id": "prod-b",
+          "name": "A4 Notebook",
+          "barcode": "1000002",
+          "price": 150.5,
+          "stock": 10,
+          "category": "Stationery",
+          "createdAt": "2026-01-01T09:00:03.000Z",
+          "updatedAt": "2026-01-01T09:00:04.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null,
+          "deletedAt": null
+        },
+        {
+          "id": "prod-a",
+          "name": "HB Pencil",
+          "barcode": "1000001",
+          "price": 20,
+          "stock": 50,
+          "category": "Stationery",
+          "createdAt": "2026-01-01T09:00:00.000Z",
+          "updatedAt": "2026-01-01T09:00:01.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null,
+          "deletedAt": null
+        }
+      ]
+    },
+    {
+      "case": "create_sale_1",
+      "ok": true,
+      "value": {
+        "success": true,
+        "id": "sale-1"
+      }
+    },
+    {
+      "case": "create_sale_2",
+      "ok": true,
+      "value": {
+        "success": true,
+        "id": "sale-2"
+      }
+    },
+    {
+      "case": "create_sale_3_split",
+      "ok": true,
+      "value": {
+        "success": true,
+        "id": "sale-3"
+      }
+    },
+    {
+      "case": "create_sale_insufficient_stock",
+      "ok": false,
+      "error": "Insufficient stock for product: A4 Notebook"
+    },
+    {
+      "case": "create_sale_unknown_product",
+      "ok": false,
+      "error": "FOREIGN KEY constraint failed"
+    },
+    {
+      "case": "get_all_products_after_sales",
+      "ok": true,
+      "value": [
+        {
+          "id": "prod-d",
+          "name": "Ruler 12in",
+          "barcode": "1000004",
+          "price": 40,
+          "stock": 3,
+          "category": "Stationery",
+          "createdAt": "2026-01-01T09:00:09.000Z",
+          "updatedAt": "2026-01-01T09:00:10.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null,
+          "deletedAt": null
+        },
+        {
+          "id": "prod-c",
+          "name": "Glue Stick",
+          "barcode": "1000003",
+          "price": 75,
+          "stock": 1,
+          "category": "Crafts",
+          "createdAt": "2026-01-01T09:00:06.000Z",
+          "updatedAt": "2026-01-01T09:00:07.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null,
+          "deletedAt": null
+        },
+        {
+          "id": "prod-b",
+          "name": "A4 Notebook",
+          "barcode": "1000002",
+          "price": 150.5,
+          "stock": 8,
+          "category": "Stationery",
+          "createdAt": "2026-01-01T09:00:03.000Z",
+          "updatedAt": "2026-01-01T09:00:04.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null,
+          "deletedAt": null
+        },
+        {
+          "id": "prod-a",
+          "name": "HB Pencil",
+          "barcode": "1000001",
+          "price": 20,
+          "stock": 45,
+          "category": "Stationery",
+          "createdAt": "2026-01-01T09:00:00.000Z",
+          "updatedAt": "2026-01-01T09:00:01.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null,
+          "deletedAt": null
+        }
+      ]
+    },
+    {
+      "case": "get_sales_paginated_default",
+      "ok": true,
+      "value": {
+        "sales": [
+          {
+            "id": "sale-3",
+            "totalAmount": 160,
+            "paymentMethod": "Wallet",
+            "status": "Completed",
+            "createdAt": "2026-01-01T09:00:19.000Z",
+            "syncStatus": "pending",
+            "lastSyncedAt": null,
+            "deletedAt": null,
+            "date": "2026-01-01T09:00:19.000Z",
+            "total": 160,
+            "items": [
+              {
+                "id": "prod-a",
+                "name": "HB Pencil",
+                "quantity": 3,
+                "price": 20
+              },
+              {
+                "id": "prod-d",
+                "name": "Ruler 12in",
+                "quantity": 2,
+                "price": 50
+              }
+            ]
+          },
+          {
+            "id": "sale-2",
+            "totalAmount": 75,
+            "paymentMethod": "Card",
+            "status": "Completed",
+            "createdAt": "2026-01-01T09:00:17.000Z",
+            "syncStatus": "pending",
+            "lastSyncedAt": null,
+            "deletedAt": null,
+            "date": "2026-01-01T09:00:17.000Z",
+            "total": 75,
+            "items": [
+              {
+                "id": "prod-c",
+                "name": "Glue Stick",
+                "quantity": 1,
+                "price": 75
+              }
+            ]
+          },
+          {
+            "id": "sale-1",
+            "totalAmount": 340.5,
+            "paymentMethod": "Cash",
+            "status": "Completed",
+            "createdAt": "2026-01-01T09:00:14.000Z",
+            "syncStatus": "pending",
+            "lastSyncedAt": null,
+            "deletedAt": null,
+            "date": "2026-01-01T09:00:14.000Z",
+            "total": 340.5,
+            "items": [
+              {
+                "id": "prod-a",
+                "name": "HB Pencil",
+                "quantity": 2,
+                "price": 20
+              },
+              {
+                "id": "prod-b",
+                "name": "A4 Notebook",
+                "quantity": 2,
+                "price": 150.25
+              }
+            ]
+          }
+        ],
+        "totalCount": 3
+      }
+    },
+    {
+      "case": "get_sales_paginated_search",
+      "ok": true,
+      "value": {
+        "sales": [
+          {
+            "id": "sale-1",
+            "totalAmount": 340.5,
+            "paymentMethod": "Cash",
+            "status": "Completed",
+            "createdAt": "2026-01-01T09:00:14.000Z",
+            "syncStatus": "pending",
+            "lastSyncedAt": null,
+            "deletedAt": null,
+            "date": "2026-01-01T09:00:14.000Z",
+            "total": 340.5,
+            "items": [
+              {
+                "id": "prod-a",
+                "name": "HB Pencil",
+                "quantity": 2,
+                "price": 20
+              },
+              {
+                "id": "prod-b",
+                "name": "A4 Notebook",
+                "quantity": 2,
+                "price": 150.25
+              }
+            ]
+          }
+        ],
+        "totalCount": 1
+      }
+    },
+    {
+      "case": "get_sales_paginated_search_none",
+      "ok": true,
+      "value": {
+        "sales": [],
+        "totalCount": 0
+      }
+    },
+    {
+      "case": "get_sales_paginated_total_asc",
+      "ok": true,
+      "value": {
+        "sales": [
+          {
+            "id": "sale-2",
+            "totalAmount": 75,
+            "paymentMethod": "Card",
+            "status": "Completed",
+            "createdAt": "2026-01-01T09:00:17.000Z",
+            "syncStatus": "pending",
+            "lastSyncedAt": null,
+            "deletedAt": null,
+            "date": "2026-01-01T09:00:17.000Z",
+            "total": 75,
+            "items": [
+              {
+                "id": "prod-c",
+                "name": "Glue Stick",
+                "quantity": 1,
+                "price": 75
+              }
+            ]
+          },
+          {
+            "id": "sale-3",
+            "totalAmount": 160,
+            "paymentMethod": "Wallet",
+            "status": "Completed",
+            "createdAt": "2026-01-01T09:00:19.000Z",
+            "syncStatus": "pending",
+            "lastSyncedAt": null,
+            "deletedAt": null,
+            "date": "2026-01-01T09:00:19.000Z",
+            "total": 160,
+            "items": [
+              {
+                "id": "prod-a",
+                "name": "HB Pencil",
+                "quantity": 3,
+                "price": 20
+              },
+              {
+                "id": "prod-d",
+                "name": "Ruler 12in",
+                "quantity": 2,
+                "price": 50
+              }
+            ]
+          },
+          {
+            "id": "sale-1",
+            "totalAmount": 340.5,
+            "paymentMethod": "Cash",
+            "status": "Completed",
+            "createdAt": "2026-01-01T09:00:14.000Z",
+            "syncStatus": "pending",
+            "lastSyncedAt": null,
+            "deletedAt": null,
+            "date": "2026-01-01T09:00:14.000Z",
+            "total": 340.5,
+            "items": [
+              {
+                "id": "prod-a",
+                "name": "HB Pencil",
+                "quantity": 2,
+                "price": 20
+              },
+              {
+                "id": "prod-b",
+                "name": "A4 Notebook",
+                "quantity": 2,
+                "price": 150.25
+              }
+            ]
+          }
+        ],
+        "totalCount": 3
+      }
+    },
+    {
+      "case": "get_sales_paginated_id_desc",
+      "ok": true,
+      "value": {
+        "sales": [
+          {
+            "id": "sale-3",
+            "totalAmount": 160,
+            "paymentMethod": "Wallet",
+            "status": "Completed",
+            "createdAt": "2026-01-01T09:00:19.000Z",
+            "syncStatus": "pending",
+            "lastSyncedAt": null,
+            "deletedAt": null,
+            "date": "2026-01-01T09:00:19.000Z",
+            "total": 160,
+            "items": [
+              {
+                "id": "prod-a",
+                "name": "HB Pencil",
+                "quantity": 3,
+                "price": 20
+              },
+              {
+                "id": "prod-d",
+                "name": "Ruler 12in",
+                "quantity": 2,
+                "price": 50
+              }
+            ]
+          },
+          {
+            "id": "sale-2",
+            "totalAmount": 75,
+            "paymentMethod": "Card",
+            "status": "Completed",
+            "createdAt": "2026-01-01T09:00:17.000Z",
+            "syncStatus": "pending",
+            "lastSyncedAt": null,
+            "deletedAt": null,
+            "date": "2026-01-01T09:00:17.000Z",
+            "total": 75,
+            "items": [
+              {
+                "id": "prod-c",
+                "name": "Glue Stick",
+                "quantity": 1,
+                "price": 75
+              }
+            ]
+          },
+          {
+            "id": "sale-1",
+            "totalAmount": 340.5,
+            "paymentMethod": "Cash",
+            "status": "Completed",
+            "createdAt": "2026-01-01T09:00:14.000Z",
+            "syncStatus": "pending",
+            "lastSyncedAt": null,
+            "deletedAt": null,
+            "date": "2026-01-01T09:00:14.000Z",
+            "total": 340.5,
+            "items": [
+              {
+                "id": "prod-a",
+                "name": "HB Pencil",
+                "quantity": 2,
+                "price": 20
+              },
+              {
+                "id": "prod-b",
+                "name": "A4 Notebook",
+                "quantity": 2,
+                "price": 150.25
+              }
+            ]
+          }
+        ],
+        "totalCount": 3
+      }
+    },
+    {
+      "case": "get_sales_paginated_status_asc",
+      "ok": true,
+      "value": {
+        "sales": [
+          {
+            "id": "sale-1",
+            "totalAmount": 340.5,
+            "paymentMethod": "Cash",
+            "status": "Completed",
+            "createdAt": "2026-01-01T09:00:14.000Z",
+            "syncStatus": "pending",
+            "lastSyncedAt": null,
+            "deletedAt": null,
+            "date": "2026-01-01T09:00:14.000Z",
+            "total": 340.5,
+            "items": [
+              {
+                "id": "prod-a",
+                "name": "HB Pencil",
+                "quantity": 2,
+                "price": 20
+              },
+              {
+                "id": "prod-b",
+                "name": "A4 Notebook",
+                "quantity": 2,
+                "price": 150.25
+              }
+            ]
+          },
+          {
+            "id": "sale-2",
+            "totalAmount": 75,
+            "paymentMethod": "Card",
+            "status": "Completed",
+            "createdAt": "2026-01-01T09:00:17.000Z",
+            "syncStatus": "pending",
+            "lastSyncedAt": null,
+            "deletedAt": null,
+            "date": "2026-01-01T09:00:17.000Z",
+            "total": 75,
+            "items": [
+              {
+                "id": "prod-c",
+                "name": "Glue Stick",
+                "quantity": 1,
+                "price": 75
+              }
+            ]
+          },
+          {
+            "id": "sale-3",
+            "totalAmount": 160,
+            "paymentMethod": "Wallet",
+            "status": "Completed",
+            "createdAt": "2026-01-01T09:00:19.000Z",
+            "syncStatus": "pending",
+            "lastSyncedAt": null,
+            "deletedAt": null,
+            "date": "2026-01-01T09:00:19.000Z",
+            "total": 160,
+            "items": [
+              {
+                "id": "prod-a",
+                "name": "HB Pencil",
+                "quantity": 3,
+                "price": 20
+              },
+              {
+                "id": "prod-d",
+                "name": "Ruler 12in",
+                "quantity": 2,
+                "price": 50
+              }
+            ]
+          }
+        ],
+        "totalCount": 3
+      }
+    },
+    {
+      "case": "get_sales_paginated_page2_small",
+      "ok": true,
+      "value": {
+        "sales": [
+          {
+            "id": "sale-1",
+            "totalAmount": 340.5,
+            "paymentMethod": "Cash",
+            "status": "Completed",
+            "createdAt": "2026-01-01T09:00:14.000Z",
+            "syncStatus": "pending",
+            "lastSyncedAt": null,
+            "deletedAt": null,
+            "date": "2026-01-01T09:00:14.000Z",
+            "total": 340.5,
+            "items": [
+              {
+                "id": "prod-a",
+                "name": "HB Pencil",
+                "quantity": 2,
+                "price": 20
+              },
+              {
+                "id": "prod-b",
+                "name": "A4 Notebook",
+                "quantity": 2,
+                "price": 150.25
+              }
+            ]
+          }
+        ],
+        "totalCount": 3
+      }
+    },
+    {
+      "case": "get_sales_range_all",
+      "ok": true,
+      "value": [
+        {
+          "id": "sale-3",
+          "totalAmount": 160,
+          "paymentMethod": "Wallet",
+          "status": "Completed",
+          "createdAt": "2026-01-01T09:00:19.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null,
+          "deletedAt": null
+        },
+        {
+          "id": "sale-2",
+          "totalAmount": 75,
+          "paymentMethod": "Card",
+          "status": "Completed",
+          "createdAt": "2026-01-01T09:00:17.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null,
+          "deletedAt": null
+        },
+        {
+          "id": "sale-1",
+          "totalAmount": 340.5,
+          "paymentMethod": "Cash",
+          "status": "Completed",
+          "createdAt": "2026-01-01T09:00:14.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null,
+          "deletedAt": null
+        }
+      ]
+    },
+    {
+      "case": "get_sales_range_empty",
+      "ok": true,
+      "value": []
+    },
+    {
+      "case": "process_return_cash",
+      "ok": true,
+      "value": {
+        "success": true
+      }
+    },
+    {
+      "case": "process_return_exchange",
+      "ok": true,
+      "value": {
+        "success": true
+      }
+    },
+    {
+      "case": "process_return_unknown_sale",
+      "ok": true,
+      "value": {
+        "success": true
+      }
+    },
+    {
+      "case": "update_product_manual_stock",
+      "ok": true
+    },
+    {
+      "case": "update_product_missing",
+      "ok": true
+    },
+    {
+      "case": "delete_sale_2",
+      "ok": true,
+      "value": {
+        "success": true
+      }
+    },
+    {
+      "case": "delete_product_d",
+      "ok": true,
+      "value": {
+        "success": true
+      }
+    },
+    {
+      "case": "delete_product_missing",
+      "ok": true,
+      "value": {
+        "success": false,
+        "message": "Product not found"
+      }
+    },
+    {
+      "case": "get_all_products_final",
+      "ok": true,
+      "value": [
+        {
+          "id": "prod-c",
+          "name": "Glue Stick",
+          "barcode": "1000003",
+          "price": 75,
+          "stock": 2,
+          "category": "Crafts",
+          "createdAt": "2026-01-01T09:00:06.000Z",
+          "updatedAt": "2026-01-01T09:00:38.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null,
+          "deletedAt": null
+        },
+        {
+          "id": "prod-b",
+          "name": "A4 Notebook",
+          "barcode": "1000002",
+          "price": 155,
+          "stock": 40,
+          "category": "Stationery",
+          "createdAt": "2026-01-01T09:00:03.000Z",
+          "updatedAt": "2026-01-01T09:00:35.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null,
+          "deletedAt": null
+        },
+        {
+          "id": "prod-a",
+          "name": "HB Pencil",
+          "barcode": "1000001",
+          "price": 20,
+          "stock": 46,
+          "category": "Stationery",
+          "createdAt": "2026-01-01T09:00:00.000Z",
+          "updatedAt": "2026-01-01T09:00:33.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null,
+          "deletedAt": null
+        }
+      ]
+    },
+    {
+      "case": "get_stock_history_final",
+      "ok": true,
+      "value": [
+        {
+          "id": "uuid#1",
+          "productId": "prod-d",
+          "productName": "Ruler 12in",
+          "previousStock": 4,
+          "currentStock": 0,
+          "changeAmount": -4,
+          "reason": "Product Deleted",
+          "createdAt": "2026-01-01T09:00:43.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null
+        },
+        {
+          "id": "uuid#2",
+          "productId": "prod-c",
+          "productName": "Glue Stick",
+          "previousStock": 1,
+          "currentStock": 2,
+          "changeAmount": 1,
+          "reason": "Sale sale-2 deleted",
+          "createdAt": "2026-01-01T09:00:39.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null
+        },
+        {
+          "id": "uuid#3",
+          "productId": "prod-b",
+          "productName": "A4 Notebook",
+          "previousStock": 8,
+          "currentStock": 40,
+          "changeAmount": 32,
+          "reason": "Manual Adjustment",
+          "createdAt": "2026-01-01T09:00:36.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null
+        },
+        {
+          "id": "uuid#4",
+          "productId": "prod-a",
+          "productName": "HB Pencil",
+          "previousStock": 45,
+          "currentStock": 46,
+          "changeAmount": 1,
+          "reason": "Return: Ghost (Sale #sale-nope)",
+          "createdAt": "2026-01-01T09:00:34.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null
+        },
+        {
+          "id": "uuid#5",
+          "productId": "prod-a",
+          "productName": "HB Pencil",
+          "previousStock": 46,
+          "currentStock": 45,
+          "changeAmount": -1,
+          "reason": "Exchange: Size (Sale #sale-3)",
+          "createdAt": "2026-01-01T09:00:31.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null
+        },
+        {
+          "id": "uuid#6",
+          "productId": "prod-d",
+          "productName": "Ruler 12in",
+          "previousStock": 3,
+          "currentStock": 4,
+          "changeAmount": 1,
+          "reason": "Return: Size (Sale #sale-3)",
+          "createdAt": "2026-01-01T09:00:29.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null
+        },
+        {
+          "id": "uuid#7",
+          "productId": "prod-a",
+          "productName": "HB Pencil",
+          "previousStock": 45,
+          "currentStock": 46,
+          "changeAmount": 1,
+          "reason": "Return: Wrong item (Sale #sale-1)",
+          "createdAt": "2026-01-01T09:00:26.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null
+        },
+        {
+          "id": "uuid#8",
+          "productId": "prod-d",
+          "productName": "Ruler 12in",
+          "previousStock": 5,
+          "currentStock": 3,
+          "changeAmount": -2,
+          "reason": "Sale #sale-3",
+          "createdAt": "2026-01-01T09:00:21.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null
+        },
+        {
+          "id": "uuid#9",
+          "productId": "prod-a",
+          "productName": "HB Pencil",
+          "previousStock": 48,
+          "currentStock": 45,
+          "changeAmount": -3,
+          "reason": "Sale #sale-3",
+          "createdAt": "2026-01-01T09:00:20.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null
+        },
+        {
+          "id": "uuid#10",
+          "productId": "prod-c",
+          "productName": "Glue Stick",
+          "previousStock": 2,
+          "currentStock": 1,
+          "changeAmount": -1,
+          "reason": "Sale #sale-2",
+          "createdAt": "2026-01-01T09:00:18.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null
+        },
+        {
+          "id": "uuid#11",
+          "productId": "prod-b",
+          "productName": "A4 Notebook",
+          "previousStock": 10,
+          "currentStock": 8,
+          "changeAmount": -2,
+          "reason": "Sale #sale-1",
+          "createdAt": "2026-01-01T09:00:16.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null
+        },
+        {
+          "id": "uuid#12",
+          "productId": "prod-a",
+          "productName": "HB Pencil",
+          "previousStock": 50,
+          "currentStock": 48,
+          "changeAmount": -2,
+          "reason": "Sale #sale-1",
+          "createdAt": "2026-01-01T09:00:15.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null
+        },
+        {
+          "id": "uuid#13",
+          "productId": "prod-d",
+          "productName": "Ruler 12in",
+          "previousStock": 0,
+          "currentStock": 5,
+          "changeAmount": 5,
+          "reason": "Initial Stock",
+          "createdAt": "2026-01-01T09:00:11.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null
+        },
+        {
+          "id": "uuid#14",
+          "productId": "prod-c",
+          "productName": "Glue Stick",
+          "previousStock": 0,
+          "currentStock": 2,
+          "changeAmount": 2,
+          "reason": "Initial Stock",
+          "createdAt": "2026-01-01T09:00:08.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null
+        },
+        {
+          "id": "uuid#15",
+          "productId": "prod-b",
+          "productName": "A4 Notebook",
+          "previousStock": 0,
+          "currentStock": 10,
+          "changeAmount": 10,
+          "reason": "Initial Stock",
+          "createdAt": "2026-01-01T09:00:05.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null
+        },
+        {
+          "id": "uuid#16",
+          "productId": "prod-a",
+          "productName": "HB Pencil",
+          "previousStock": 0,
+          "currentStock": 50,
+          "changeAmount": 50,
+          "reason": "Initial Stock",
+          "createdAt": "2026-01-01T09:00:02.000Z",
+          "syncStatus": "pending",
+          "lastSyncedAt": null
+        }
+      ]
+    },
+    {
+      "case": "get_sales_paginated_final",
+      "ok": true,
+      "value": {
+        "sales": [
+          {
+            "id": "sale-3",
+            "totalAmount": 160,
+            "paymentMethod": "Wallet",
+            "status": "Exchanged",
+            "createdAt": "2026-01-01T09:00:19.000Z",
+            "syncStatus": "pending",
+            "lastSyncedAt": null,
+            "deletedAt": null,
+            "date": "2026-01-01T09:00:19.000Z",
+            "total": 160,
+            "items": [
+              {
+                "id": "prod-a",
+                "name": "HB Pencil",
+                "quantity": 3,
+                "price": 20
+              },
+              {
+                "id": "prod-d",
+                "name": "Ruler 12in",
+                "quantity": 2,
+                "price": 50
+              }
+            ]
+          },
+          {
+            "id": "sale-1",
+            "totalAmount": 340.5,
+            "paymentMethod": "Cash",
+            "status": "Returned",
+            "createdAt": "2026-01-01T09:00:14.000Z",
+            "syncStatus": "pending",
+            "lastSyncedAt": null,
+            "deletedAt": null,
+            "date": "2026-01-01T09:00:14.000Z",
+            "total": 340.5,
+            "items": [
+              {
+                "id": "prod-a",
+                "name": "HB Pencil",
+                "quantity": 2,
+                "price": 20
+              },
+              {
+                "id": "prod-b",
+                "name": "A4 Notebook",
+                "quantity": 2,
+                "price": 150.25
+              }
+            ]
+          }
+        ],
+        "totalCount": 2
+      }
+    },
+    {
+      "case": "db_dump",
+      "ok": true,
+      "value": {
+        "products": [
+          {
+            "id": "prod-a",
+            "name": "HB Pencil",
+            "barcode": "1000001",
+            "price": 20,
+            "stock": 46,
+            "category": "Stationery",
+            "created_at": 1767258000,
+            "updated_at": 1767258033,
+            "sync_status": "pending",
+            "last_synced_at": null,
+            "deleted_at": null
+          },
+          {
+            "id": "prod-b",
+            "name": "A4 Notebook",
+            "barcode": "1000002",
+            "price": 155,
+            "stock": 40,
+            "category": "Stationery",
+            "created_at": 1767258003,
+            "updated_at": 1767258035,
+            "sync_status": "pending",
+            "last_synced_at": null,
+            "deleted_at": null
+          },
+          {
+            "id": "prod-c",
+            "name": "Glue Stick",
+            "barcode": "1000003",
+            "price": 75,
+            "stock": 2,
+            "category": "Crafts",
+            "created_at": 1767258006,
+            "updated_at": 1767258038,
+            "sync_status": "pending",
+            "last_synced_at": null,
+            "deleted_at": null
+          },
+          {
+            "id": "prod-d",
+            "name": "Ruler 12in",
+            "barcode": "1000004",
+            "price": 40,
+            "stock": 4,
+            "category": "Stationery",
+            "created_at": 1767258009,
+            "updated_at": 1767258028,
+            "sync_status": "pending",
+            "last_synced_at": null,
+            "deleted_at": 1767258042
+          }
+        ],
+        "sales": [
+          {
+            "id": "sale-1",
+            "total_amount": 340.5,
+            "payment_method": "Cash",
+            "status": "Returned",
+            "created_at": 1767258014,
+            "sync_status": "pending",
+            "last_synced_at": null,
+            "updated_at": null,
+            "deleted_at": null
+          },
+          {
+            "id": "sale-2",
+            "total_amount": 75,
+            "payment_method": "Card",
+            "status": "Completed",
+            "created_at": 1767258017,
+            "sync_status": "pending",
+            "last_synced_at": null,
+            "updated_at": null,
+            "deleted_at": 1767258041
+          },
+          {
+            "id": "sale-3",
+            "total_amount": 160,
+            "payment_method": "Wallet",
+            "status": "Exchanged",
+            "created_at": 1767258019,
+            "sync_status": "pending",
+            "last_synced_at": null,
+            "updated_at": null,
+            "deleted_at": null
+          }
+        ],
+        "sale_items": [
+          {
+            "id": "uuid#17",
+            "sale_id": "sale-1",
+            "product_id": "prod-a",
+            "quantity": 2,
+            "price_at_sale": 20,
+            "deleted_at": null
+          },
+          {
+            "id": "uuid#18",
+            "sale_id": "sale-1",
+            "product_id": "prod-b",
+            "quantity": 2,
+            "price_at_sale": 150.25,
+            "deleted_at": null
+          },
+          {
+            "id": "uuid#19",
+            "sale_id": "sale-2",
+            "product_id": "prod-c",
+            "quantity": 1,
+            "price_at_sale": 75,
+            "deleted_at": 1767258040
+          },
+          {
+            "id": "uuid#20",
+            "sale_id": "sale-3",
+            "product_id": "prod-a",
+            "quantity": 3,
+            "price_at_sale": 20,
+            "deleted_at": null
+          },
+          {
+            "id": "uuid#21",
+            "sale_id": "sale-3",
+            "product_id": "prod-d",
+            "quantity": 2,
+            "price_at_sale": 50,
+            "deleted_at": null
+          }
+        ],
+        "stock_history": [
+          {
+            "id": "uuid#16",
+            "product_id": "prod-a",
+            "product_name": "HB Pencil",
+            "previous_stock": 0,
+            "current_stock": 50,
+            "change_amount": 50,
+            "reason": "Initial Stock",
+            "created_at": 1767258002,
+            "sync_status": "pending",
+            "last_synced_at": null,
+            "updated_at": null
+          },
+          {
+            "id": "uuid#15",
+            "product_id": "prod-b",
+            "product_name": "A4 Notebook",
+            "previous_stock": 0,
+            "current_stock": 10,
+            "change_amount": 10,
+            "reason": "Initial Stock",
+            "created_at": 1767258005,
+            "sync_status": "pending",
+            "last_synced_at": null,
+            "updated_at": null
+          },
+          {
+            "id": "uuid#14",
+            "product_id": "prod-c",
+            "product_name": "Glue Stick",
+            "previous_stock": 0,
+            "current_stock": 2,
+            "change_amount": 2,
+            "reason": "Initial Stock",
+            "created_at": 1767258008,
+            "sync_status": "pending",
+            "last_synced_at": null,
+            "updated_at": null
+          },
+          {
+            "id": "uuid#13",
+            "product_id": "prod-d",
+            "product_name": "Ruler 12in",
+            "previous_stock": 0,
+            "current_stock": 5,
+            "change_amount": 5,
+            "reason": "Initial Stock",
+            "created_at": 1767258011,
+            "sync_status": "pending",
+            "last_synced_at": null,
+            "updated_at": null
+          },
+          {
+            "id": "uuid#12",
+            "product_id": "prod-a",
+            "product_name": "HB Pencil",
+            "previous_stock": 50,
+            "current_stock": 48,
+            "change_amount": -2,
+            "reason": "Sale #sale-1",
+            "created_at": 1767258015,
+            "sync_status": "pending",
+            "last_synced_at": null,
+            "updated_at": null
+          },
+          {
+            "id": "uuid#11",
+            "product_id": "prod-b",
+            "product_name": "A4 Notebook",
+            "previous_stock": 10,
+            "current_stock": 8,
+            "change_amount": -2,
+            "reason": "Sale #sale-1",
+            "created_at": 1767258016,
+            "sync_status": "pending",
+            "last_synced_at": null,
+            "updated_at": null
+          },
+          {
+            "id": "uuid#10",
+            "product_id": "prod-c",
+            "product_name": "Glue Stick",
+            "previous_stock": 2,
+            "current_stock": 1,
+            "change_amount": -1,
+            "reason": "Sale #sale-2",
+            "created_at": 1767258018,
+            "sync_status": "pending",
+            "last_synced_at": null,
+            "updated_at": null
+          },
+          {
+            "id": "uuid#9",
+            "product_id": "prod-a",
+            "product_name": "HB Pencil",
+            "previous_stock": 48,
+            "current_stock": 45,
+            "change_amount": -3,
+            "reason": "Sale #sale-3",
+            "created_at": 1767258020,
+            "sync_status": "pending",
+            "last_synced_at": null,
+            "updated_at": null
+          },
+          {
+            "id": "uuid#8",
+            "product_id": "prod-d",
+            "product_name": "Ruler 12in",
+            "previous_stock": 5,
+            "current_stock": 3,
+            "change_amount": -2,
+            "reason": "Sale #sale-3",
+            "created_at": 1767258021,
+            "sync_status": "pending",
+            "last_synced_at": null,
+            "updated_at": null
+          },
+          {
+            "id": "uuid#7",
+            "product_id": "prod-a",
+            "product_name": "HB Pencil",
+            "previous_stock": 45,
+            "current_stock": 46,
+            "change_amount": 1,
+            "reason": "Return: Wrong item (Sale #sale-1)",
+            "created_at": 1767258026,
+            "sync_status": "pending",
+            "last_synced_at": null,
+            "updated_at": null
+          },
+          {
+            "id": "uuid#6",
+            "product_id": "prod-d",
+            "product_name": "Ruler 12in",
+            "previous_stock": 3,
+            "current_stock": 4,
+            "change_amount": 1,
+            "reason": "Return: Size (Sale #sale-3)",
+            "created_at": 1767258029,
+            "sync_status": "pending",
+            "last_synced_at": null,
+            "updated_at": null
+          },
+          {
+            "id": "uuid#5",
+            "product_id": "prod-a",
+            "product_name": "HB Pencil",
+            "previous_stock": 46,
+            "current_stock": 45,
+            "change_amount": -1,
+            "reason": "Exchange: Size (Sale #sale-3)",
+            "created_at": 1767258031,
+            "sync_status": "pending",
+            "last_synced_at": null,
+            "updated_at": null
+          },
+          {
+            "id": "uuid#4",
+            "product_id": "prod-a",
+            "product_name": "HB Pencil",
+            "previous_stock": 45,
+            "current_stock": 46,
+            "change_amount": 1,
+            "reason": "Return: Ghost (Sale #sale-nope)",
+            "created_at": 1767258034,
+            "sync_status": "pending",
+            "last_synced_at": null,
+            "updated_at": null
+          },
+          {
+            "id": "uuid#3",
+            "product_id": "prod-b",
+            "product_name": "A4 Notebook",
+            "previous_stock": 8,
+            "current_stock": 40,
+            "change_amount": 32,
+            "reason": "Manual Adjustment",
+            "created_at": 1767258036,
+            "sync_status": "pending",
+            "last_synced_at": null,
+            "updated_at": null
+          },
+          {
+            "id": "uuid#2",
+            "product_id": "prod-c",
+            "product_name": "Glue Stick",
+            "previous_stock": 1,
+            "current_stock": 2,
+            "change_amount": 1,
+            "reason": "Sale sale-2 deleted",
+            "created_at": 1767258039,
+            "sync_status": "pending",
+            "last_synced_at": null,
+            "updated_at": null
+          },
+          {
+            "id": "uuid#1",
+            "product_id": "prod-d",
+            "product_name": "Ruler 12in",
+            "previous_stock": 4,
+            "current_stock": 0,
+            "change_amount": -4,
+            "reason": "Product Deleted",
+            "created_at": 1767258043,
+            "sync_status": "pending",
+            "last_synced_at": null,
+            "updated_at": null
+          }
+        ],
+        "sync_state": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{"fn":"updateProduct","args":[{"id":"prod-c","name":"Glue Stick XL","barcode":"1000003","price":80.5,"stock":10,"category":"Crafts"}]}
+{"fn":"updateProduct","args":[{"id":"prod-a","name":"HB Pencil","barcode":"1000001","price":20,"stock":46,"category":"Stationery"}]}
+{"fn":"updateProduct","args":[{"id":"prod-b","name":"A4 Notebook","barcode":null,"price":150.5,"stock":40,"category":null}]}
+{"fn":"updateProduct","args":[{"id":"prod-d","name":"Ruler 12in","barcode":"1000004","price":40,"stock":0,"category":"Stationery"}]}
+{"fn":"updateProduct","args":[{"id":"prod-e","name":"Sharpener ✏️","barcode":"1000005","price":12.75,"stock":7,"category":"Crafts"}]}
+{"fn":"updateProduct","args":[{"id":"prod-404","name":"Ghost","barcode":"9999","price":1,"stock":3,"category":null}]}
+{"fn":"updateProduct","args":[{"id":"prod-a","name":"HB Pencil 2B","barcode":"1000001","price":22.5,"stock":100,"category":"Stationery"}]}
+{"fn":"updateProduct","args":[{"id":"prod-c","name":"Glue Stick","barcode":"1000003","price":75,"stock":2,"category":"Crafts"}]}
+{"fn":"updateProduct","args":[{"id":"prod-e","name":"شارپنر","barcode":"1000005","price":0.1,"stock":1,"category":null}]}
+{"fn":"updateProduct","args":[{"id":"prod-b","name":"A4 Notebook 200pg","barcode":"1000002","price":199.99,"stock":-5,"category":"Stationery"}]}
