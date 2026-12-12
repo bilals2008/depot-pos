@@ -34,7 +34,7 @@ A modern, cross-platform **Desktop Point-of-Sale (POS) & Inventory Management Sy
 
 ### Technical Highlights
 - **Offline-first** — SQLite through Rust (`rusqlite`) in the Tauri main process
-- **Optional cloud sync** — Supabase integration (toggleable)
+- **Cloud sync** — shown in Settings; not active yet
 - **Bilingual UI** — English/Urdu with RTL support & Nastaleeq font
 - **Dark/Light themes** — System-aware with manual toggle
 - **Soft deletes** — Audit-safe data retention
@@ -52,7 +52,7 @@ A modern, cross-platform **Desktop Point-of-Sale (POS) & Inventory Management Sy
 | **Styling** | Tailwind CSS 4 (`@theme inline` tokens) |
 | **Component Library** | shadcn/ui (Radix UI primitives) |
 | **Database** | SQLite via `rusqlite` in `src-tauri/src/db.rs` |
-| **Cloud Sync** | Supabase (optional, off by default) |
+| **Cloud Sync** | Not available yet |
 | **Charts** | Recharts |
 | **Icons** | lucide-react |
 | **State Management** | React Context |
@@ -157,28 +157,6 @@ npm run dev
 ---
 
 ## ⚙️ Configuration
-
-### Environment Variables
-
-Create `.env` in project root (see `electron/main.js` for Supabase config):
-
-```env
-# Supabase (optional - sync disabled by default)
-VITE_SUPABASE_URL=your-project-url
-VITE_SUPABASE_ANON_KEY=your-anon-key
-SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
-```
-
-### Enable Cloud Sync
-
-Edit `electron/main.js`:
-
-```javascript
-// Line 12: Change to true
-const SYNC_ENABLED = true;
-```
-
-Sync runs automatically every 2 minutes when enabled.
 
 ### Database Location
 
