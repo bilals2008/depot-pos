@@ -202,9 +202,21 @@ const StockHistoryPage = ({ onNavigate }) => {
                   </TableHead>
                   <TableHead
                     className="text-muted-foreground font-semibold cursor-pointer hover:bg-muted/50 transition-colors"
-                    onClick={() => handleSort('previousStock')}
+                    onClick={() => handleSort('reason')}
                   >
                     <div className="flex items-center gap-2">
+                      Reason
+                      <ArrowUpDown className={cn(
+                        "h-3.5 w-3.5 transition-colors",
+                        sortColumn === 'reason' ? "text-primary" : "text-muted-foreground/30"
+                      )} />
+                    </div>
+                  </TableHead>
+                  <TableHead
+                    className="text-muted-foreground font-semibold cursor-pointer hover:bg-muted/50 transition-colors"
+                    onClick={() => handleSort('previousStock')}
+                  >
+                    <div className="flex items-center gap-2 whitespace-nowrap">
                       Previous Stock
                       <ArrowUpDown className={cn(
                         "h-3.5 w-3.5 transition-colors",
@@ -216,7 +228,7 @@ const StockHistoryPage = ({ onNavigate }) => {
                     className="text-muted-foreground font-semibold cursor-pointer hover:bg-muted/50 transition-colors"
                     onClick={() => handleSort('currentStock')}
                   >
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 whitespace-nowrap">
                       New Stock
                       <ArrowUpDown className={cn(
                         "h-3.5 w-3.5 transition-colors",
@@ -244,6 +256,7 @@ const StockHistoryPage = ({ onNavigate }) => {
                     <TableRow key={`skeleton-${idx}`} className="border-b border-border/50">
                       <TableCell className="py-4 pl-6"><Skeleton className="h-5 w-32" /></TableCell>
                       <TableCell><Skeleton className="h-5 w-40" /></TableCell>
+                      <TableCell><Skeleton className="h-5 w-24" /></TableCell>
                       <TableCell><Skeleton className="h-5 w-16" /></TableCell>
                       <TableCell><Skeleton className="h-5 w-16" /></TableCell>
                       <TableCell className="text-right pr-6"><Skeleton className="h-5 w-16 ml-auto" /></TableCell>
@@ -266,6 +279,9 @@ const StockHistoryPage = ({ onNavigate }) => {
                       </TableCell>
                       <TableCell className="font-medium text-foreground/90">
                         {log.productName}
+                      </TableCell>
+                      <TableCell className="text-muted-foreground text-sm">
+                        {log.reason || "Manual Adjustment"}
                       </TableCell>
                       <TableCell className="text-muted-foreground font-medium">
                         {log.previousStock} Units
@@ -295,7 +311,7 @@ const StockHistoryPage = ({ onNavigate }) => {
                   ))
                 ) : (
                   <TableRow>
-                    <TableCell colSpan={5} className="h-48 text-center text-muted-foreground">
+                    <TableCell colSpan={6} className="h-48 text-center text-muted-foreground">
                       <div className="flex flex-col items-center gap-2">
                         <History className="h-8 w-8 opacity-20" />
                         <p>No stock history logs found.</p>
