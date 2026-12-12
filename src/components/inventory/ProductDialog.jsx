@@ -113,6 +113,7 @@ const ProductDialog = ({ open, onOpenChange, product, onSave }) => {
                 id="price"
                 type="number"
                 min="0"
+                step="0.01"
                 value={formData.price}
                 onChange={(e) => setFormData({ ...formData, price: e.target.value })}
                 className="bg-muted/50 border-border text-foreground placeholder:text-muted-foreground/50 focus-visible:ring-primary"

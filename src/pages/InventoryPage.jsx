@@ -43,7 +43,8 @@ import {
   ChevronsLeft,
   ChevronsRight,
   X,
-  History
+  History,
+  Upload
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -55,6 +56,8 @@ import {
 import StatCard from "@/components/dashboard/StatCard";
 import ProductDialog from "@/components/inventory/ProductDialog";
 import DeleteAlert from "@/components/inventory/DeleteAlert";
+import ImportProductsDialog from "@/components/inventory/ImportProductsDialog";
+import { toast } from "sonner";
 
 import { useSettings } from "@/context/SettingsContext";
 import { useNavigation } from "@/context/NavigationContext";
@@ -66,7 +69,7 @@ const InventoryPage = ({ onNavigate }) => {
   const { setParams } = useNavigation();
   
   // Database Hook
-  const { products, loading: isLoading, addProduct, updateProduct, deleteProduct } = useProducts();
+  const { products, loading: isLoading, addProduct, updateProduct, deleteProduct, fetchProducts } = useProducts();
 
   const [searchQuery, setSearchQuery] = useState("");
   
@@ -87,6 +90,7 @@ const InventoryPage = ({ onNavigate }) => {
   const [deletingProduct, setDeletingProduct] = useState(null);
   const [selectedRows, setSelectedRows] = useState(new Set());
   const [isBulkDeleteOpen, setIsBulkDeleteOpen] = useState(false);
+  const [isImportOpen, setIsImportOpen] = useState(false);
 
   // Stats Calculation
   const stats = useMemo(() => {
@@ -209,6 +213,19 @@ const InventoryPage = ({ onNavigate }) => {
     }
   };
 
+  // Excel import: one transaction in the database, so a failure saves nothing.
+  const handleImportProducts = async (rows) => {
+    try {
+      const { added, updated } = await window.electron.importProducts(rows);
+      toast.success(`Imported ${added} new and updated ${updated} products.`);
+      await fetchProducts();
+      return { ok: true };
+    } catch (error) {
+      toast.error(`Import failed. Nothing was saved. ${error}`);
+      return { ok: false };
+    }
+  };
+
   const handleViewHistory = (productName) => {
     setParams({ productFilter: productName });
     if (onNavigate) {
@@ -234,6 +251,7 @@ const InventoryPage = ({ onNavigate }) => {
       style: 'currency',
       currency: 'PKR',
       minimumFractionDigits: 0,
+      maximumFractionDigits: 2,
     }).format(amount);
   };
 
@@ -248,6 +266,13 @@ const InventoryPage = ({ onNavigate }) => {
             </h1>
         </div>
         <div className="flex items-center gap-3">
+             <Button
+                variant="outline"
+                onClick={() => setIsImportOpen(true)}
+                className="h-9 gap-2 border-border"
+             >
+                <Upload className="h-4 w-4" /> {t("Import Excel")}
+             </Button>
              <Button onClick={() => setIsAddOpen(true)} className="h-9 bg-primary text-white hover:bg-primary/90 shadow-sm transition-all active:scale-95">
                 <Plus className="h-4 w-4 mr-2" /> {t("Add Product")}
              </Button>
@@ -629,6 +654,12 @@ const InventoryPage = ({ onNavigate }) => {
         }}
         product={editingProduct}
         onSave={handleSaveProduct}
+      />
+
+      <ImportProductsDialog
+        open={isImportOpen}
+        onOpenChange={setIsImportOpen}
+        onImport={handleImportProducts}
       />
 
       <DeleteAlert 
