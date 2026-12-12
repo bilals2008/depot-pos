@@ -1,0 +1,9 @@
+{"fn":"deleteProduct","args":["prod-c"],"ok":{"success":true},"post":true,"from":{"source":"inputs","line":1,"file":"D:/Dev/depot-pos/scripts/delete-product-inputs.jsonl"}}
+{"fn":"deleteProduct","args":["prod-a"],"ok":{"success":true},"post":true,"from":{"source":"inputs","line":2,"file":"D:/Dev/depot-pos/scripts/delete-product-inputs.jsonl"}}
+{"fn":"deleteProduct","args":["prod-404"],"ok":{"success":false,"message":"Product not found"},"post":true,"from":{"source":"inputs","line":3,"file":"D:/Dev/depot-pos/scripts/delete-product-inputs.jsonl"}}
+{"fn":"deleteProduct","args":["prod-e"],"ok":{"success":true},"post":true,"from":{"source":"inputs","line":4,"file":"D:/Dev/depot-pos/scripts/delete-product-inputs.jsonl"}}
+{"fn":"deleteProduct","args":["prod-d"],"ok":{"success":true},"post":true,"from":{"source":"inputs","line":5,"file":"D:/Dev/depot-pos/scripts/delete-product-inputs.jsonl"}}
+{"fn":"deleteProduct","args":["prod-ghost"],"ok":{"success":false,"message":"Product not found"},"post":true,"from":{"source":"inputs","line":6,"file":"D:/Dev/depot-pos/scripts/delete-product-inputs.jsonl"}}
+{"fn":"deleteProduct","args":[""],"ok":{"success":false,"message":"Product not found"},"post":true,"from":{"source":"inputs","line":7,"file":"D:/Dev/depot-pos/scripts/delete-product-inputs.jsonl"}}
+{"fn":"deleteProduct","args":["prod-b"],"ok":{"success":true},"post":true,"from":{"source":"inputs","line":8,"file":"D:/Dev/depot-pos/scripts/delete-product-inputs.jsonl"}}
+{"fn":"deleteProduct","args":["prod-a"],"ok":{"success":true},"post":true,"from":{"source":"inputs","line":9,"file":"D:/Dev/depot-pos/scripts/delete-product-inputs.jsonl"}}

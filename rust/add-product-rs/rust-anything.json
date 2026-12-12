@@ -1,0 +1,97 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "electron/db/db.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "add-product-rs",
+  "exports": [
+    {
+      "name": "addProduct",
+      "file": "electron/db/db.js",
+      "line": 263,
+      "params": [
+        {
+          "name": "productData",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "getSales",
+      "file": "electron/db/db.js",
+      "line": 6,
+      "reason": "not hot in the profiled run; `go` ports one function"
+    },
+    {
+      "name": "getSalesPaginated",
+      "file": "electron/db/db.js",
+      "line": 28,
+      "reason": "not hot in the profiled run; `go` ports one function"
+    },
+    {
+      "name": "initDb",
+      "file": "electron/db/db.js",
+      "line": 115,
+      "reason": "prints (`console.error`): the recording only compares return values, not output"
+    },
+    {
+      "name": "getDb",
+      "file": "electron/db/db.js",
+      "line": 244,
+      "reason": "not hot in the profiled run; `go` ports one function"
+    },
+    {
+      "name": "getAllProducts",
+      "file": "electron/db/db.js",
+      "line": 253,
+      "reason": "not hot in the profiled run; `go` ports one function"
+    },
+    {
+      "name": "createSale",
+      "file": "electron/db/db.js",
+      "line": 285,
+      "reason": "not hot in the profiled run; `go` ports one function"
+    },
+    {
+      "name": "processReturn",
+      "file": "electron/db/db.js",
+      "line": 351,
+      "reason": "not hot in the profiled run; `go` ports one function"
+    },
+    {
+      "name": "updateProduct",
+      "file": "electron/db/db.js",
+      "line": 437,
+      "reason": "not hot in the profiled run; `go` ports one function"
+    },
+    {
+      "name": "deleteSale",
+      "file": "electron/db/db.js",
+      "line": 474,
+      "reason": "not hot in the profiled run; `go` ports one function"
+    },
+    {
+      "name": "getStockHistory",
+      "file": "electron/db/db.js",
+      "line": 527,
+      "reason": "not hot in the profiled run; `go` ports one function"
+    },
+    {
+      "name": "deleteProduct",
+      "file": "electron/db/db.js",
+      "line": 535,
+      "reason": "not hot in the profiled run; `go` ports one function"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{"fn":"deleteSale","args":["sale-2"],"ok":{"success":true},"post":true,"from":{"source":"inputs","line":1,"file":"D:/Dev/depot-pos/scripts/delete-sale-inputs.jsonl"}}
+{"fn":"deleteSale","args":["sale-1"],"ok":{"success":true},"post":true,"from":{"source":"inputs","line":2,"file":"D:/Dev/depot-pos/scripts/delete-sale-inputs.jsonl"}}
+{"fn":"deleteSale","args":["sale-3"],"ok":{"success":true},"post":true,"from":{"source":"inputs","line":3,"file":"D:/Dev/depot-pos/scripts/delete-sale-inputs.jsonl"}}
+{"fn":"deleteSale","args":["sale-404"],"ok":{"success":true},"post":true,"from":{"source":"inputs","line":4,"file":"D:/Dev/depot-pos/scripts/delete-sale-inputs.jsonl"}}
+{"fn":"deleteSale","args":["sale-5"],"ok":{"success":true},"post":true,"from":{"source":"inputs","line":5,"file":"D:/Dev/depot-pos/scripts/delete-sale-inputs.jsonl"}}
+{"fn":"deleteSale","args":["sale-4"],"ok":{"success":true},"post":true,"from":{"source":"inputs","line":6,"file":"D:/Dev/depot-pos/scripts/delete-sale-inputs.jsonl"}}
+{"fn":"deleteSale","args":["sale-del"],"ok":{"success":true},"post":true,"from":{"source":"inputs","line":7,"file":"D:/Dev/depot-pos/scripts/delete-sale-inputs.jsonl"}}
+{"fn":"deleteSale","args":[""],"ok":{"success":true},"post":true,"from":{"source":"inputs","line":8,"file":"D:/Dev/depot-pos/scripts/delete-sale-inputs.jsonl"}}
+{"fn":"deleteSale","args":["sale-1"],"ok":{"success":true},"post":true,"from":{"source":"inputs","line":9,"file":"D:/Dev/depot-pos/scripts/delete-sale-inputs.jsonl"}}

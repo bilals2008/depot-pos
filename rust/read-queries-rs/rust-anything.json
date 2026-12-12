@@ -1,0 +1,95 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "electron/db/db.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "read-queries-rs",
+  "exports": [
+    {
+      "name": "getAllProducts",
+      "file": "electron/db/db.js",
+      "line": 253,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getStockHistory",
+      "file": "electron/db/db.js",
+      "line": 527,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "getSales",
+      "file": "electron/db/db.js",
+      "line": 6,
+      "reason": "kept on request"
+    },
+    {
+      "name": "getSalesPaginated",
+      "file": "electron/db/db.js",
+      "line": 28,
+      "reason": "kept on request"
+    },
+    {
+      "name": "initDb",
+      "file": "electron/db/db.js",
+      "line": 115,
+      "reason": "kept on request"
+    },
+    {
+      "name": "getDb",
+      "file": "electron/db/db.js",
+      "line": 244,
+      "reason": "kept on request"
+    },
+    {
+      "name": "addProduct",
+      "file": "electron/db/db.js",
+      "line": 263,
+      "reason": "kept on request"
+    },
+    {
+      "name": "createSale",
+      "file": "electron/db/db.js",
+      "line": 285,
+      "reason": "kept on request"
+    },
+    {
+      "name": "processReturn",
+      "file": "electron/db/db.js",
+      "line": 351,
+      "reason": "kept on request"
+    },
+    {
+      "name": "updateProduct",
+      "file": "electron/db/db.js",
+      "line": 437,
+      "reason": "kept on request"
+    },
+    {
+      "name": "deleteSale",
+      "file": "electron/db/db.js",
+      "line": 474,
+      "reason": "kept on request"
+    },
+    {
+      "name": "deleteProduct",
+      "file": "electron/db/db.js",
+      "line": 535,
+      "reason": "kept on request"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Receipt</title>
+  </head>
+  <body>
+    <script>
+      // The print command injects the receipt markup and the flags before this runs.
+      // `document.open()` runs this document again, hence the guard.
+      if (!window.__RECEIPT_DONE__) {
+        window.__RECEIPT_DONE__ = true;
+        const html = window.__RECEIPT_HTML__ || '<p>No receipt</p>';
+        document.open();
+        document.write(html);
+        document.close();
+
+        // The Electron build shows the date with `toLocaleString()`.
+        const shown = document.getElementById('receipt-date');
+        if (shown) {
+          const parsed = new Date(shown.textContent);
+          if (!Number.isNaN(parsed.getTime())) shown.textContent = parsed.toLocaleString();
+        }
+
+        // The webview runs with `--kiosk-printing`, so this goes to the default
+        // printer with no dialog. Then Rust closes this hidden window.
+        if (window.__RECEIPT_AUTO__ === true) {
+          if (window.__RECEIPT_DRY__ !== true) window.print();
+          window.__TAURI__.core.invoke('receipt_ready').catch(console.error);
+        }
+      }
+    </script>
+  </body>
+</html>

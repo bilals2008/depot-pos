@@ -10,13 +10,13 @@
 
 | Concern | Choice |
 |---------|--------|
-| Desktop Shell | Electron 42 (main + preload) |
+| Desktop Shell | Tauri 2 (Rust main process) |
 | UI Library | React 19 |
 | Build Tool | Vite 8 |
 | Styling | Tailwind CSS 4 (`@theme inline` tokens) |
 | Component Library | shadcn/ui (Radix primitives) |
-| Local DB | SQLite via better-sqlite3 |
-| ORM | Drizzle ORM |
+| Local DB | SQLite, `rusqlite` inside `src-tauri/src/db.rs` |
+| IPC | Tauri commands, bridged to `window.electron` by `src/lib/ipc.js` |
 | Cloud Sync | Supabase (optional, toggleable) |
 | Charts | Recharts |
 | Icons | lucide-react |
@@ -126,9 +126,9 @@ State-based routing via `activePath` string — **no React Router**. Routes defi
 
 Navigation via `onNavigate` prop or `setActivePath`.
 
-### 7. Electron IPC
+### 7. IPC
 
-Database operations go through Electron IPC bridge exposed on `window.electron`:
+Database operations go through Rust (Tauri commands); `src/lib/ipc.js` exposes them on `window.electron`:
 
 ```js
 window.electron.getAllProducts();

@@ -1,6 +1,10 @@
 # Orion Orbit
 
-A modern, cross-platform **Desktop Point-of-Sale (POS) & Inventory Management System** built with Electron, React 19, and SQLite. Designed for retail environments with bilingual support (English/Urdu), offline-first architecture, and optional cloud synchronization.
+[![Version](https://img.shields.io/badge/version-1.1.0-lightgrey?style=flat-square)](#)
+[![Changelog](https://img.shields.io/badge/changelog-CHANGELOG.md-blue?style=flat-square)](CHANGELOG.md)
+[![What's new](https://img.shields.io/badge/what's%20new-WHATS__NEW.md-2ea44f?style=flat-square)](WHATS_NEW.md)
+
+A modern, cross-platform **Desktop Point-of-Sale (POS) & Inventory Management System** built with Tauri 2 (Rust), React 19, and SQLite. Designed for retail environments with bilingual support (English/Urdu), offline-first architecture, and optional cloud synchronization.
 
 ---
 
@@ -29,12 +33,12 @@ A modern, cross-platform **Desktop Point-of-Sale (POS) & Inventory Management Sy
 - **Export to Excel** — One-click report downloads
 
 ### Technical Highlights
-- **Offline-first** — SQLite via better-sqlite3 + Drizzle ORM
+- **Offline-first** — SQLite through Rust (`rusqlite`) in the Tauri main process
 - **Optional cloud sync** — Supabase integration (toggleable)
 - **Bilingual UI** — English/Urdu with RTL support & Nastaleeq font
 - **Dark/Light themes** — System-aware with manual toggle
 - **Soft deletes** — Audit-safe data retention
-- **Auto-updates ready** — Electron builder compatible
+- **Desktop shell** — Tauri 2 with a Rust main process
 
 ---
 
@@ -42,13 +46,12 @@ A modern, cross-platform **Desktop Point-of-Sale (POS) & Inventory Management Sy
 
 | Layer | Technology |
 |-------|------------|
-| **Desktop Shell** | Electron 42 (main + preload) |
+| **Desktop Shell** | Tauri 2 (Rust main process) |
 | **UI Framework** | React 19 |
 | **Build Tool** | Vite 8 |
 | **Styling** | Tailwind CSS 4 (`@theme inline` tokens) |
 | **Component Library** | shadcn/ui (Radix UI primitives) |
-| **Database** | SQLite via better-sqlite3 |
-| **ORM** | Drizzle ORM |
+| **Database** | SQLite via `rusqlite` in `src-tauri/src/db.rs` |
 | **Cloud Sync** | Supabase (optional, off by default) |
 | **Charts** | Recharts |
 | **Icons** | lucide-react |
@@ -65,14 +68,12 @@ A modern, cross-platform **Desktop Point-of-Sale (POS) & Inventory Management Sy
 
 ```
 orion-orbit/
-├── electron/                    # Main process (Node.js)
-│   ├── main.js                  # Entry point, window management, IPC
-│   ├── preload.mjs              # Secure IPC bridge (contextBridge)
-│   ├── db/
-│   │   ├── db.js                # Drizzle instance & queries
-│   │   └── schema.js            # Database schema (Drizzle)
-│   └── services/
-│       └── supabase.js          # Cloud sync service
+├── src-tauri/                   # Main process (Rust)
+│   ├── src/main.rs              # Commands, receipt printing, app setup
+│   ├── src/db.rs                # SQLite layer (rusqlite) + migrations
+│   ├── src/parity.rs            # Replay tests against the ported queries
+│   ├── Cargo.toml
+│   └── tauri.conf.json
 ├── src/                         # Renderer process (React)
 │   ├── components/
 │   │   ├── ui/                  # shadcn/ui primitives (DO NOT MODIFY)
@@ -103,6 +104,7 @@ orion-orbit/
 │   │   ├── SettingsPage.jsx
 │   │   └── SetupPage.jsx
 │   ├── lib/
+│   │   ├── ipc.js               # Tauri invoke bridge (window.electron)
 │   │   ├── utils.js             # cn() className merger
 │   │   ├── translations.js      # EN/UR translation map
 │   │   └── data.js              # Static/mock data
@@ -136,7 +138,7 @@ cd orion-orbit
 # Install dependencies
 npm install
 
-# Start development (Vite + Electron with hot reload)
+# Start development (Vite + Tauri window with hot reload)
 npm run dev
 ```
 
@@ -144,11 +146,13 @@ npm run dev
 
 | Command | Description |
 |---------|-------------|
-| `npm run dev` | Start dev server + Electron (hot reload) |
-| `npm run build` | Production build to `dist/` |
+| `npm run dev` | Start the Tauri app in dev mode (hot reload) |
+| `npm run build` | Production build of the UI to `dist/` |
+| `npm run build:app` | Build the desktop app with Tauri |
 | `npm run preview` | Preview Vite build |
-| `npm run electron` | Run packaged Electron app |
 | `npm run lint` | ESLint check |
+| `npm run seed` | Add demo products and sales to the local database (close the app first) |
+| `npm run seed:reset` | Remove the demo rows, then add them again |
 
 ---
 
@@ -290,9 +294,9 @@ All tables use `deletedAt` timestamp — **never hard delete**. Queries filter `
 
 ---
 
-## 🔌 Electron IPC API
+## 🔌 IPC API
 
-Renderer → Main via `window.electron`:
+Renderer → Rust via `window.electron` (Tauri commands behind `src/lib/ipc.js`):
 
 ```javascript
 // Products
@@ -327,7 +331,7 @@ window.electron.checkConnection()
 ### Development Build
 ```bash
 npm run build
-npm run electron  # Runs from dist/
+npm run build:app  # Tauri bundles the app
 ```
 
 ### Production Packaging
@@ -361,6 +365,22 @@ npm run lint
 # Type checking (if TypeScript added)
 # npx tsc --noEmit
 ```
+
+## 🏷️ Releasing
+
+The version lives in `package.json` and is copied into `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock` and the README badge by one script, so the five can never disagree.
+
+```bash
+# 1. Write the friendly notes for the new version in WHATS_NEW.md
+# 2. Check that every file agrees, the notes exist and the changelog has a section
+npm run check:release
+
+# 3. Bump, write the CHANGELOG section from the commits, commit, tag and push
+npm run release:patch    # or release:minor / release:major
+npm run release:explicit -- 1.0.0
+```
+
+`WHATS_NEW.md` holds the words a reader sees: the app shows the section for its own version once after an update, and Settings → What's New opens it again at any time. `CHANGELOG.md` holds the technical record, grouped from conventional commit subjects (`feat:`, `fix:`, `perf:`, ...).
 
 ### Conventions
 - **Imports**: React → libraries → shadcn → app components → local

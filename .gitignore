@@ -11,6 +11,9 @@ lerna-debug.log*
 node_modules
 
 # Build outputs
+scripts/.workload
+rust/fixtures/.record
+rust/fixtures/state-*
 dist
 dist-ssr
 build
@@ -34,3 +37,6 @@ target
 *.njsproj
 *.sln
 *.sw?
+
+# Tauri build output
+src-tauri/target

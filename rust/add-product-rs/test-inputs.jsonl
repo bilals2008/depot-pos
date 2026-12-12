@@ -1,0 +1,4 @@
+{"fn":"addProduct","args":[{"id":"prod-a","name":"HB Pencil","barcode":"1000001","price":20,"stock":50,"category":"Stationery"}],"from":{"source":"tests","file":"D:/Dev/depot-pos/scripts/db-workload.mjs","line":80}}
+{"fn":"addProduct","args":[{"id":"prod-b","name":"A4 Notebook","barcode":"1000002","price":150.5,"stock":10,"category":"Stationery"}],"from":{"source":"tests","file":"D:/Dev/depot-pos/scripts/db-workload.mjs","line":81}}
+{"fn":"addProduct","args":[{"id":"prod-c","name":"Glue Stick","barcode":"1000003","price":75,"stock":2,"category":"Crafts"}],"from":{"source":"tests","file":"D:/Dev/depot-pos/scripts/db-workload.mjs","line":82}}
+{"fn":"addProduct","args":[{"id":"prod-d","name":"Ruler 12in","barcode":"1000004","price":40,"stock":5,"category":"Stationery"}],"from":{"source":"tests","file":"D:/Dev/depot-pos/scripts/db-workload.mjs","line":83}}
