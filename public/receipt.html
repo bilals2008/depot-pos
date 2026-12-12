@@ -15,7 +15,7 @@
         document.write(html);
         document.close();
 
-        // The Electron build shows the date with `toLocaleString()`.
+        // The earlier build showed the date with `toLocaleString()`.
         const shown = document.getElementById('receipt-date');
         if (shown) {
           const parsed = new Date(shown.textContent);

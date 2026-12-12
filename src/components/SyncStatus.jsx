@@ -11,12 +11,12 @@ export default function SyncStatus() {
     const [syncCount, setSyncCount] = useState(0);
 
     useEffect(() => {
-        window.electron.checkConnection().then(online => {
+        window.api.checkConnection().then(online => {
             setStatus(online ? 'Online' : 'Offline');
             setLastSyncMsg(online ? 'Cloud Active' : 'Offline Mode');
         });
 
-        const removeListener = window.electron.onSyncLog((msg) => {
+        const removeListener = window.api.onSyncLog((msg) => {
             if (msg === 'Online') {
                 setStatus('Online');
                 setLastSyncMsg('Cloud Active');

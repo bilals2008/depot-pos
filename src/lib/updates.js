@@ -134,8 +134,8 @@ export async function openExternal(url) {
   if (!url) {
     return;
   }
-  if (window.electron?.openUrl) {
-    await window.electron.openUrl(url);
+  if (window.api?.openUrl) {
+    await window.api.openUrl(url);
     return;
   }
   window.open(url, "_blank", "noopener,noreferrer");

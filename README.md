@@ -104,7 +104,7 @@ orion-orbit/
 │   │   ├── SettingsPage.jsx
 │   │   └── SetupPage.jsx
 │   ├── lib/
-│   │   ├── ipc.js               # Tauri invoke bridge (window.electron)
+│   │   ├── ipc.js               # Tauri invoke bridge (window.api)
 │   │   ├── utils.js             # cn() className merger
 │   │   ├── translations.js      # EN/UR translation map
 │   │   └── data.js              # Static/mock data
@@ -274,32 +274,32 @@ All tables use `deletedAt` timestamp — **never hard delete**. Queries filter `
 
 ## 🔌 IPC API
 
-Renderer → Rust via `window.electron` (Tauri commands behind `src/lib/ipc.js`):
+Renderer → Rust via `window.api` (Tauri commands behind `src/lib/ipc.js`):
 
 ```javascript
 // Products
-window.electron.getAllProducts()
-window.electron.addProduct({ id, name, barcode, price, stock, category })
-window.electron.updateProduct({ id, name, barcode, price, stock, category })
-window.electron.deleteProduct(id)
+window.api.getAllProducts()
+window.api.addProduct({ id, name, barcode, price, stock, category })
+window.api.updateProduct({ id, name, barcode, price, stock, category })
+window.api.deleteProduct(id)
 
 // Sales
-window.electron.createSale({ id, totalAmount, paymentMethod, items })
-window.electron.getSales(startDate, endDate)
-window.electron.getSalesPaginated({ page, pageSize, sortBy, sortOrder, searchTerm })
-window.electron.deleteSale(id)
+window.api.createSale({ id, totalAmount, paymentMethod, items })
+window.api.getSales(startDate, endDate)
+window.api.getSalesPaginated({ page, pageSize, sortBy, sortOrder, searchTerm })
+window.api.deleteSale(id)
 
 // Inventory
-window.electron.getStockHistory()
+window.api.getStockHistory()
 
 // Returns
-window.electron.processReturn({ saleId, returnedItems, exchangeItems, returnMode, reason })
+window.api.processReturn({ saleId, returnedItems, exchangeItems, returnMode, reason })
 
 // Printing
-window.electron.printReceipt(receiptData)
+window.api.printReceipt(receiptData)
 
 // Sync
-window.electron.checkConnection()
+window.api.checkConnection()
 ```
 
 ---
@@ -313,23 +313,15 @@ npm run build:app  # Tauri bundles the app
 ```
 
 ### Production Packaging
-Configure `package.json` → `build` section for [electron-builder](https://www.electron.build/):
 
-```json
-"build": {
-  "appId": "com.orion.orbit",
-  "productName": "Orion Orbit",
-  "files": ["dist/**/*", "electron/**/*"],
-  "extraResources": ["public/**/*"],
-  "win": { "target": "nsis" },
-  "mac": { "target": "dmg" },
-  "linux": { "target": "AppImage" }
-}
-```
+The Windows installer is built by GitHub Actions, not on a developer machine.
+Push a `v*` tag, or run the **Release** workflow by hand with a tag name. The
+workflow builds the NSIS installer and attaches it to that release. See
+`.github/workflows/release.yml`.
 
-Then:
+To build one locally anyway:
 ```bash
-npx electron-builder
+npm run build:app
 ```
 
 ---

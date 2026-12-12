@@ -15,9 +15,9 @@ const ReceiptModal = ({ open, onOpenChange, order }) => {
   const handlePrint = async () => {
     setIsPrinting(true);
     try {
-        if (window.electron && window.electron.printReceipt) {
+        if (window.api && window.api.printReceipt) {
             // Pass settings to the print function
-            const result = await window.electron.printReceipt({ ...order, settings });
+            const result = await window.api.printReceipt({ ...order, settings });
             if (result.success) {
                 toast.success("Receipt sent to printer");
             }

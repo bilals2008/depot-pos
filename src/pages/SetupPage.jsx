@@ -46,7 +46,7 @@ const SetupPage = ({ onComplete }) => {
 
     setLoading(true);
     try {
-      const success = await window.electron.saveConfig(config);
+      const success = await window.api.saveConfig(config);
       if (success) {
         toast.success("Setup completed successfully!");
         onComplete();

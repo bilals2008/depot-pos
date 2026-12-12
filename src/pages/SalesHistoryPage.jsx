@@ -112,8 +112,8 @@ const SalesHistoryPage = ({ onNavigate }) => {
   const fetchSales = useCallback(async () => {
     setIsLoading(true);
     try {
-      // Use exposed electron API
-      const result = await window.electron.getSalesPaginated({
+      // Use the exposed database API
+      const result = await window.api.getSalesPaginated({
         page: currentPage,
         pageSize,
         sortBy: sortColumn,
@@ -132,15 +132,15 @@ const SalesHistoryPage = ({ onNavigate }) => {
   useEffect(() => {
     fetchSales();
 
-    // Use exposed electron API for listener
+    // Use the exposed database API for the listener
     // Note: preload.mjs exposes 'onSyncLog' which handles the subscription and returns unsubscription function
     // But check if it takes (event, msg) or just (msg).
     // Preload: const listener = (_event, value) => callback(value);
     // So callback receives 'value' (msg).
 
     let removeListener;
-    if (window.electron && window.electron.onSyncLog) {
-      removeListener = window.electron.onSyncLog((msg) => {
+    if (window.api && window.api.onSyncLog) {
+      removeListener = window.api.onSyncLog((msg) => {
         if (msg && msg.includes('Synced')) {
           fetchSales();
         }
@@ -205,7 +205,7 @@ const SalesHistoryPage = ({ onNavigate }) => {
     try {
       const ids = Array.from(selectedRows);
       for (const id of ids) {
-        await window.electron.deleteSale(id);
+        await window.api.deleteSale(id);
       }
       toast.success(`${ids.length} sales deleted and stock reverted.`);
       setSelectedRows(new Set());

@@ -1,4 +1,4 @@
-//! The database layer of the app, ported from `electron/db/db.js`.
+//! The database layer of the app, ported from the earlier JavaScript layer.
 //!
 //! One connection for the whole app, opened on the real database file in the app
 //! data folder. Every function here matched the recording of its JS original
@@ -299,7 +299,7 @@ fn has_column(connection: &Connection, table: &str, column: &str) -> bool {
     names.iter().any(|name| name == column)
 }
 
-/// The same tables and columns `initDb` creates in `electron/db/db.js`.
+/// The same tables and columns the earlier `initDb` created.
 fn migrate(connection: &Connection) -> Result<(), String> {
     connection
         .execute_batch(TABLES)

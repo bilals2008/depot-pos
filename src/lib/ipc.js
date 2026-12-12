@@ -1,10 +1,10 @@
-// Tauri IPC bridge: gives the React app the same `window.electron` API the
-// Electron preload exposes. Loaded before the app; does nothing in Electron.
+// Tauri bridge: gives the React app the `window.api` object it calls for every
+// database action. Loaded before the app; does nothing when the bridge exists.
 
 const core = typeof window !== 'undefined' ? window.__TAURI__?.core : undefined;
 
 // Rust sends dates as `{ $date: "..." }` and `undefined` as `{ $undefined: true }`.
-// Turn those back into the values the Electron build passes.
+// Turn those back into the plain values the UI expects.
 const revive = (value) => {
   if (Array.isArray(value)) return value.map(revive);
   if (value === null || typeof value !== 'object') return value;
@@ -20,8 +20,8 @@ const iso = (value) => (value instanceof Date ? value.toISOString() : value);
 
 const call = async (command, args) => revive(await core.invoke(command, args));
 
-if (core && !window.electron) {
-  window.electron = {
+if (core && !window.api) {
+  window.api = {
     getAllProducts: () => call('get_all_products'),
     getStockHistory: () => call('get_stock_history'),
     getSalesPaginated: (params) => call('get_sales_paginated', { params }),

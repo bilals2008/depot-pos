@@ -16,7 +16,7 @@
 | Styling | Tailwind CSS 4 (`@theme inline` tokens) |
 | Component Library | shadcn/ui (Radix primitives) |
 | Local DB | SQLite, `rusqlite` inside `src-tauri/src/db.rs` |
-| IPC | Tauri commands, bridged to `window.electron` by `src/lib/ipc.js` |
+| IPC | Tauri commands, bridged to `window.api` by `src/lib/ipc.js` |
 | Cloud Sync | Supabase (optional, toggleable) |
 | Charts | Recharts |
 | Icons | lucide-react |
@@ -128,21 +128,21 @@ Navigation via `onNavigate` prop or `setActivePath`.
 
 ### 7. IPC
 
-Database operations go through Rust (Tauri commands); `src/lib/ipc.js` exposes them on `window.electron`:
+Database operations go through Rust (Tauri commands); `src/lib/ipc.js` exposes them on `window.api`:
 
 ```js
-window.electron.getAllProducts();
-window.electron.addProduct({ id, name, barcode, price, stock, category });
-window.electron.createSale({ id, totalAmount, paymentMethod, items });
-window.electron.updateProduct({ id, name, barcode, price, stock, category });
-window.electron.deleteProduct(id);
-window.electron.deleteSale(id);
-window.electron.getSales(startDate, endDate);
-window.electron.getSalesPaginated({ page, pageSize, sortBy, sortOrder, searchTerm });
-window.electron.getStockHistory();
-window.electron.processReturn({ saleId, returnedItems, exchangeItems, returnMode, reason });
-window.electron.printReceipt(receiptData);
-window.electron.checkConnection();
+window.api.getAllProducts();
+window.api.addProduct({ id, name, barcode, price, stock, category });
+window.api.createSale({ id, totalAmount, paymentMethod, items });
+window.api.updateProduct({ id, name, barcode, price, stock, category });
+window.api.deleteProduct(id);
+window.api.deleteSale(id);
+window.api.getSales(startDate, endDate);
+window.api.getSalesPaginated({ page, pageSize, sortBy, sortOrder, searchTerm });
+window.api.getStockHistory();
+window.api.processReturn({ saleId, returnedItems, exchangeItems, returnMode, reason });
+window.api.printReceipt(receiptData);
+window.api.checkConnection();
 ```
 
 ### 8. Bilingual Support
@@ -155,7 +155,7 @@ window.electron.checkConnection();
 
 ### 9. Database Schema
 
-SQLite with Drizzle ORM — schema in `electron/db/schema.js`:
+SQLite through `rusqlite` — schema in `src-tauri/src/db.rs`:
 
 - **products** — `id`, `name`, `barcode`, `price`, `stock`, `category`, `syncStatus`, `deletedAt`
 - **sales** — `id`, `totalAmount`, `paymentMethod`, `status`, `syncStatus`, `deletedAt`
@@ -167,9 +167,7 @@ Soft deletes via `deletedAt` field — never hard-delete.
 
 ### 10. Cloud Sync
 
-Supabase sync is **off by default**. Toggle via `SYNC_ENABLED` in `electron/main.js`.
-Sync service in `electron/services/supabase.js`.
-Automatic 2-minute interval when enabled.
+Not part of the Tauri build yet. The Settings page shows the option for a later release.
 
 ### 11. Keyboard Shortcuts
 
@@ -184,7 +182,7 @@ Defined in `App.jsx` global keydown listener.
 ### 12. File Organization
 
 ```
-electron/          — Main process, IPC, DB, sync
+src-tauri/         — Rust main process and database layer
 src/
   components/ui/   — shadcn primitives (DO NOT MODIFY)
   components/{feature}/ — Feature components

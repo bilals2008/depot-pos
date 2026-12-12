@@ -9,8 +9,8 @@ export const useReports = () => {
   const fetchDailySales = useCallback(async (date) => {
     setLoading(true);
     try {
-      if (!window.electron) {
-        console.warn("Electron API not found");
+      if (!window.api) {
+        console.warn("Database API not found");
         setSales([]);
         return;
       }
@@ -22,7 +22,7 @@ export const useReports = () => {
       const endOfDay = new Date(date);
       endOfDay.setHours(23, 59, 59, 999);
 
-      const result = await window.electron.getSales(startOfDay, endOfDay);
+      const result = await window.api.getSales(startOfDay, endOfDay);
       
       // Map DB fields to UI expected fields if necessary
       // DB: totalAmount, createdAt

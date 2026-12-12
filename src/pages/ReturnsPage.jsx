@@ -77,8 +77,8 @@ const ReturnsPage = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        if (window.electron) {
-          const dbProducts = await window.electron.getAllProducts();
+        if (window.api) {
+          const dbProducts = await window.api.getAllProducts();
           setProducts(dbProducts || []);
         }
       } catch (err) {
@@ -103,7 +103,7 @@ const ReturnsPage = () => {
         return;
       }
       try {
-        const result = await window.electron.getSalesPaginated({
+        const result = await window.api.getSalesPaginated({
           searchTerm: debouncedSearch,
           pageSize: 20
         });
@@ -127,7 +127,7 @@ const ReturnsPage = () => {
     setFoundOrder(null);
 
     try {
-      const result = await window.electron.getSalesPaginated({
+      const result = await window.api.getSalesPaginated({
         searchTerm: orderId,
         pageSize: 1
       });

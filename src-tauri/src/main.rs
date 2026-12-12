@@ -73,7 +73,7 @@ fn delete_sale(state: tauri::State<'_, AppState>, id: Value) -> Result<Value, St
     state.db.delete_sale(id)
 }
 
-/// Cloud sync is off in the Electron build too; this keeps the UI offline.
+/// Cloud sync is off in the earlier build too; this keeps the UI offline.
 #[tauri::command]
 fn check_connection() -> bool {
     false
@@ -86,7 +86,7 @@ fn escape_html(text: &str) -> String {
         .replace('"', "&quot;")
 }
 
-/// The 58mm receipt the Electron build prints, as one HTML page that prints itself.
+/// The 58mm receipt the earlier build printed, as one HTML page that prints itself.
 fn receipt_html(data: &Value) -> String {
     let text = |key: &str| data[key].as_str().map(str::to_string).unwrap_or_default();
     let id = escape_html(&text("id"));
@@ -182,7 +182,7 @@ async fn receipt_ready(webview: tauri::Webview) -> Result<(), String> {
     Ok(())
 }
 
-/// Not wired yet: the cloud config the Setup page saves lives in the Electron build.
+/// Not wired yet: the cloud config the Setup page saves lives in the earlier build.
 #[tauri::command]
 fn save_config() -> bool {
     true

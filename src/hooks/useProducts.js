@@ -9,11 +9,11 @@ export const useProducts = () => {
     const fetchProducts = useCallback(async () => {
         try {
             setLoading(true);
-            if (window.electron) {
-                const data = await window.electron.getAllProducts();
+            if (window.api) {
+                const data = await window.api.getAllProducts();
                 setProducts(data);
             } else {
-                console.warn("Electron API not found. Using mock data or empty state.");
+                console.warn("Database API not found. Using mock data or empty state.");
                 setProducts([]);
             }
         } catch (err) {
@@ -26,12 +26,12 @@ export const useProducts = () => {
 
     const addProduct = async (product) => {
         try {
-            if (!window.electron) throw new Error("Electron API not found");
+            if (!window.api) throw new Error("Database API not found");
             const newProduct = {
                 id: crypto.randomUUID(),
                 ...product
             };
-            await window.electron.addProduct(newProduct);
+            await window.api.addProduct(newProduct);
             await fetchProducts(); // Refresh list
             return { success: true };
         } catch (err) {
@@ -43,8 +43,8 @@ export const useProducts = () => {
 
     const updateProduct = async (product) => {
         try {
-           if (!window.electron) throw new Error("Electron API not found");
-           await window.electron.updateProduct(product);
+           if (!window.api) throw new Error("Database API not found");
+           await window.api.updateProduct(product);
            await fetchProducts();
            return { success: true };
         } catch (err) {
@@ -56,8 +56,8 @@ export const useProducts = () => {
 
     const deleteProduct = async (id) => {
         try {
-            if (!window.electron) throw new Error("Electron API not found");
-            await window.electron.deleteProduct(id);
+            if (!window.api) throw new Error("Database API not found");
+            await window.api.deleteProduct(id);
             setProducts(prev => prev.filter(p => p.id !== id)); // Optimistic update
             return { success: true };
         } catch (err) {

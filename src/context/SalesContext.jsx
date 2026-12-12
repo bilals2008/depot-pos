@@ -8,7 +8,7 @@ export const SalesProvider = ({ children }) => {
 
   const addSale = async (newSale) => {
     try {
-      const result = await window.electron.createSale(newSale);
+      const result = await window.api.createSale(newSale);
       if (result && result.success) {
         console.log("Sale saved to database");
         return result;
@@ -21,8 +21,8 @@ export const SalesProvider = ({ children }) => {
 
   const processReturn = async (returnData) => {
     try {
-      if (window.electron) {
-        const result = await window.electron.processReturn(returnData);
+      if (window.api) {
+        const result = await window.api.processReturn(returnData);
         return result;
       }
     } catch (error) {

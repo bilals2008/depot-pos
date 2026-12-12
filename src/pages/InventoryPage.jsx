@@ -216,7 +216,7 @@ const InventoryPage = ({ onNavigate }) => {
   // Excel import: one transaction in the database, so a failure saves nothing.
   const handleImportProducts = async (rows) => {
     try {
-      const { added, updated } = await window.electron.importProducts(rows);
+      const { added, updated } = await window.api.importProducts(rows);
       toast.success(`Imported ${added} new and updated ${updated} products.`);
       await fetchProducts();
       return { ok: true };

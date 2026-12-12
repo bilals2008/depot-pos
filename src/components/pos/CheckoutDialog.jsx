@@ -70,7 +70,7 @@ const CheckoutDialog = ({ open, onOpenChange, cartItems, total, onComplete }) =>
 
   const handlePrint = () => {
     window.print();
-    // In a real electron app, we'd send to main process
+    // The Rust side saves the sale and the stock change.
     // For now, window.print() handles browser print which can be set to thermal
   };
 

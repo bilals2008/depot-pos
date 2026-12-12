@@ -9,13 +9,13 @@ export const useStockHistory = () => {
   const fetchStockHistory = useCallback(async () => {
     setLoading(true);
     try {
-      if (!window.electron) {
-        console.warn("Electron API not found");
+      if (!window.api) {
+        console.warn("Database API not found");
         setLogs([]);
         return;
       }
 
-      const history = await window.electron.getStockHistory();
+      const history = await window.api.getStockHistory();
       
       // Map DB fields to UI expected fields if needed
       // DB: product_name, previous_stock, current_stock, change_amount, created_at
