@@ -23,6 +23,9 @@ import HomePage from "./pages/HomePage";
 import SalesPage from "./pages/SalesPage"; 
 import ReturnsPage from "./pages/ReturnsPage";
 import SettingsPage from "./pages/SettingsPage";
+import WhatsNewDialog from "./components/WhatsNewDialog";
+import { checkForUpdates } from "./lib/updates";
+import { toast } from "sonner";
 
 function AppContent() {
   const [activePath, setActivePath] = useState("/");
@@ -33,6 +36,20 @@ function AppContent() {
   useEffect(() => {
     pushToHistory(activePath);
   }, [activePath, pushToHistory]);
+
+  // Ask GitHub about a newer release once per launch. A failed check stays quiet.
+  useEffect(() => {
+    const timer = setTimeout(async () => {
+      const result = await checkForUpdates();
+      if (result.status === "update") {
+        toast(`Version ${result.latestVersion} is ready`, {
+          description: "Open Settings, then Updates, to download it.",
+          duration: 12000,
+        });
+      }
+    }, 4000);
+    return () => clearTimeout(timer);
+  }, []);
 
   // Global Keyboard Shortcuts
   useEffect(() => {
@@ -87,6 +104,7 @@ function AppContent() {
         {renderPage()}
         <Toaster />
       </AppLayout>
+      <WhatsNewDialog />
     </>
   );
 }

@@ -14,6 +14,18 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Card, CardContent } from "@/components/ui/card";
+import { WHATS_NEW_EVENT } from "@/components/WhatsNewDialog";
+import {
+  UPDATE_PAGE,
+  UPDATE_REPO,
+  appVersion,
+  checkForUpdates,
+  describeResult,
+  formatChecked,
+  lastCheckedAt,
+  openExternal,
+  storedResult,
+} from "@/lib/updates";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import {
@@ -26,6 +38,9 @@ import {
   Check,
   Save,
   Info,
+  Megaphone,
+  RefreshCw,
+  ExternalLink,
 } from "lucide-react";
 
 const tabs = [
@@ -34,6 +49,7 @@ const tabs = [
   { id: "language", label: "Language", icon: Globe },
   { id: "printer", label: "Printer & Receipts", icon: Printer },
   { id: "cloud", label: "Cloud Sync", icon: Cloud },
+  { id: "updates", label: "Updates", icon: RefreshCw },
 ];
 
 const themeGroups = [
@@ -62,7 +78,28 @@ const SettingsPage = () => {
   const { theme, themeName, setTheme, setThemeName } = useTheme();
   const [activeTab, setActiveTab] = useState("shop");
   const [dirty, setDirty] = useState(false);
+  const [updateResult, setUpdateResult] = useState(() => storedResult());
+  const [checkingUpdates, setCheckingUpdates] = useState(false);
   const navRef = useRef(null);
+
+  const handleCheckUpdates = useCallback(async () => {
+    setCheckingUpdates(true);
+    try {
+      const result = await checkForUpdates({ force: true });
+      setUpdateResult(result);
+      if (result.status === "update") {
+        toast.success(t("Version {version} is ready.").replace("{version}", result.latestVersion));
+      } else if (result.status === "latest") {
+        toast.success(t("You are on the newest version."));
+      } else if (result.status === "unreleased") {
+        toast.info(t("No release is published yet."));
+      } else {
+        toast.error(t("Could not reach the update server."));
+      }
+    } finally {
+      setCheckingUpdates(false);
+    }
+  }, [t]);
 
   useEffect(() => {
     const handler = (e) => {
@@ -316,6 +353,82 @@ const SettingsPage = () => {
           </div>
         );
 
+      case "updates":
+        return (
+          <div className="space-y-5">
+            <div>
+              <h2 className="text-base font-semibold text-foreground">{t("App Updates")}</h2>
+              <p className="text-sm text-muted-foreground mt-0.5">Keep Orion Orbit up to date</p>
+            </div>
+            <Card>
+              <CardContent className="p-5 space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="space-y-0.5">
+                    <Label className="text-sm text-foreground">Current version</Label>
+                    <p className="text-xs text-muted-foreground">{UPDATE_REPO}</p>
+                  </div>
+                  <span className="font-mono text-sm font-bold text-foreground">
+                    v{appVersion() ?? "-"}
+                  </span>
+                </div>
+                <Separator />
+                <div className="flex items-center justify-between gap-4">
+                  <div className="space-y-0.5">
+                    <Label className="text-sm text-foreground">Check for updates</Label>
+                    <p className="text-xs text-muted-foreground">
+                      {describeResult(updateResult)}
+                      <span className="block mt-0.5">
+                        Last checked: {formatChecked(updateResult?.checkedAt ?? lastCheckedAt())}
+                      </span>
+                    </p>
+                  </div>
+                  <Button
+                    size="sm"
+                    className="gap-2 shrink-0"
+                    onClick={handleCheckUpdates}
+                    disabled={checkingUpdates}
+                  >
+                    <RefreshCw className={cn("h-4 w-4", checkingUpdates && "animate-spin")} />
+                    {checkingUpdates ? t("Checking...") : t("Check now")}
+                  </Button>
+                </div>
+                {updateResult?.status === "update" && (
+                  <div className="rounded-lg border border-primary/30 bg-primary/5 p-4 space-y-2">
+                    <p className="text-sm font-medium text-foreground">
+                      {t("A new version is ready")}: v{updateResult.latestVersion}
+                      {updateResult.currentVersion ? ` (you have v${updateResult.currentVersion})` : ""}
+                    </p>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="gap-2"
+                      onClick={() => openExternal(updateResult.url ?? UPDATE_PAGE)}
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                      {t("Open download page")}
+                    </Button>
+                  </div>
+                )}
+                <Separator />
+                <div className="flex items-center justify-between">
+                  <p className="text-xs text-muted-foreground">
+                    Read the notes for this version.
+                  </p>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="gap-2"
+                    onClick={() => window.dispatchEvent(new Event(WHATS_NEW_EVENT))}
+                  >
+                    <Megaphone className="h-4 w-4" />
+                    {t("What's New")}
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        );
+
       default:
         return null;
     }
@@ -338,6 +451,15 @@ const SettingsPage = () => {
             <kbd className="hidden md:inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
               Ctrl+S
             </kbd>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="gap-2"
+              onClick={() => window.dispatchEvent(new Event(WHATS_NEW_EVENT))}
+            >
+              <Megaphone className="h-4 w-4" />
+              What&apos;s New
+            </Button>
             <Button onClick={handleSave} size="sm" className="gap-2" disabled={!dirty}>
               <Save className="h-4 w-4" />
               {t("Save Changes")}
