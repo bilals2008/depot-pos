@@ -16,6 +16,12 @@ edit one before its release ships if a bullet needs better words.
 
 - **updates:** Check GitHub for a newer release on launch and from a new Settings page, with the last check time and a download link
 - **updates:** Open the download page in the system browser through a new `open_url` Tauri command
+- **inventory:** Import products from an Excel or CSV file in one transaction; a known barcode updates that product, even one deleted earlier
+- **history:** Show the reason for each stock change, and name the reason for an import "Excel import"
+
+### Removed
+
+- Unused mock data files and the Supabase trigger script left over from the Electron build
 
 ## [1.0.0] - 12 December 2026
 

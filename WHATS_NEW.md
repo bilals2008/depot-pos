@@ -16,6 +16,13 @@
 - Settings has a new Updates page. It shows the version you have, when the app last checked, and a Check now button.
 - When a newer version is ready, one button opens its download page in your browser. Nothing installs by itself.
 
+### Bring your products in from Excel
+
+- Inventory has an Import Excel button. Pick a file with name, barcode, price and stock, and the app shows what it will do before you confirm.
+- One bad row cancels the whole import, so your list never ends up half saved.
+- A barcode you already have updates that product. A barcode you deleted before comes back with the new stock.
+- Every stock change from a file is named "Excel import" in stock history, so you can see where the number came from.
+
 ## 1.0.0 - 12 December 2026
 
 ### Welcome to Orion Orbit 1.0

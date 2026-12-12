@@ -38,7 +38,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-// import { stockHistoryLogs as initialLogs } from "@/data/stockHistoryData"; // Removed Mock Data
 import { useSettings } from "@/context/SettingsContext";
 import { useNavigation } from "@/context/NavigationContext";
 import { cn, getPaginationRange } from "@/lib/utils";

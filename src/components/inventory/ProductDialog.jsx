@@ -10,7 +10,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { addStockLog } from "@/data/stockHistoryData";
 
 const ProductDialog = ({ open, onOpenChange, product, onSave }) => {
   const [formData, setFormData] = useState({
@@ -47,25 +46,12 @@ const ProductDialog = ({ open, onOpenChange, product, onSave }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const newStock = parseInt(formData.stock);
-    const oldStock = product ? parseInt(product.stock) : 0;
-
-    // Log stock change if it's an edit and stock differs
-    if (product && newStock !== oldStock) {
-      addStockLog({
-        productName: product.name,
-        productBarcode: product.barcode,
-        previousStock: oldStock,
-        currentStock: newStock,
-        change: newStock - oldStock,
-      });
-    }
-
+    // The database writes the stock history row when the stock changes.
     onSave({
         ...product, // Keep ID if editing
         ...formData,
         price: parseFloat(formData.price),
-        stock: newStock
+        stock: parseInt(formData.stock)
     });
     onOpenChange(false);
   };
