@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 
-const STORAGE_KEY = "theme";
+// A new key on purpose: the old site saved "dark" for every visitor, and that
+// stale value kept the new light theme hidden. Only a fresh choice counts now.
+const STORAGE_KEY = "orion-theme";
 
 function currentTheme() {
   return document.documentElement.classList.contains("dark") ? "dark" : "light";
