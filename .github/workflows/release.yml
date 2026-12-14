@@ -1,25 +1,55 @@
 name: Release
 
-# Builds the Windows installer on GitHub and attaches it to the release.
-# Nothing is built on a developer machine.
+# One tag builds the whole release on GitHub. Nothing is built on a laptop.
+#
+#   git tag v1.2.0 && git push origin v1.2.0
+#
+# Only that tag push starts a release, so an ordinary push to main never
+# publishes anything. A tag that is not a plain vX.Y.Z tag is ignored.
+#
+# Three installers are built side by side:
+#   Windows  NSIS .exe
+#   macOS    universal .dmg and .app, for Intel and Apple silicon
+#   Linux    .AppImage, .deb and .rpm
+# Each job uploads its files to the same GitHub release, and the release
+# stays a draft until a person publishes it.
+#
+# workflow_dispatch rebuilds a tag by hand when a build has to be repeated.
 
 on:
   push:
     tags:
-      - "v*"
+      - "v[0-9]+.[0-9]+.[0-9]+"
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag to build (must already exist, for example v1.1.0)"
+        description: "The vX.Y.Z tag to build (must already exist)"
         required: true
-        default: "v1.1.0"
+        type: string
 
 permissions:
   contents: write
 
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
-  windows-installer:
-    runs-on: windows-latest
+  build:
+    name: Build ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      # One at a time: every job writes to the same release.
+      max-parallel: 1
+      matrix:
+        include:
+          - platform: windows-latest
+            args: --bundles nsis
+          - platform: ubuntu-22.04
+            args: --bundles deb,appimage,rpm
+          - platform: macos-latest
+            args: --target universal-apple-darwin --bundles app,dmg
+    runs-on: ${{ matrix.platform }}
     steps:
       - name: Check out the tag
         uses: actions/checkout@v4
@@ -35,22 +65,35 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
 
+      - name: Add the macOS build targets
+        if: matrix.platform == 'macos-latest'
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
       - name: Cache Rust builds
         uses: swatinem/rust-cache@v2
         with:
           workspaces: src-tauri -> target
+          key: ${{ matrix.platform }}
+
+      - name: Install Linux libraries
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file \
+            libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev patchelf
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Build and attach the installer
+      - name: Build the installers and upload them to the release
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tagName: ${{ inputs.tag || github.ref_name }}
           releaseName: "Orion Orbit ${{ inputs.tag || github.ref_name }}"
-          releaseBody: "Windows installer is attached below. See WHATS_NEW.md for the full notes."
-          releaseDraft: false
+          # WHATS_NEW.md is written for people, so it is the release body.
+          releaseBody: "Installers for Windows, macOS and Linux are attached below. See WHATS_NEW.md for the full notes."
+          releaseDraft: true
           prerelease: false
-          args: --bundles nsis
+          args: ${{ matrix.args }}
