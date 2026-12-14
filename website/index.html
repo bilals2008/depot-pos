@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Orion Orbit — Offline desktop POS for small shops</title>
+    <meta
+      name="description"
+      content="A desktop point of sale that keeps working without the internet. Barcode checkout, live stock, thermal receipts and daily reports, stored on your own machine."
+    />
+    <meta name="theme-color" content="#f8f6f2" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Orion Orbit — Offline desktop POS" />
+    <meta
+      property="og:description"
+      content="Barcode checkout, live stock, thermal receipts and daily reports. Runs on your own machine, in English or Urdu."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap"
+    />
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "dark") {
+          document.documentElement.classList.add("dark");
+          document.querySelector('meta[name="theme-color"]').content = "#121110";
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
