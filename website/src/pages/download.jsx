@@ -68,33 +68,19 @@ export function DownloadPage({ release }) {
 
             <Reveal delay={80} className="mt-8 flex flex-col items-center gap-4">
               <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row">
-                {platforms.map((platform) =>
-                  platform.asset ? (
-                    <Button
-                      key={platform.id}
-                      as="a"
-                      href={platform.asset.url}
-                      size="lg"
-                      variant={platform.id === "windows" ? "primary" : "outline"}
-                      className="w-full sm:w-auto"
-                    >
-                      <platform.icon stroke={2} />
-                      {platform.name}
-                    </Button>
-                  ) : (
-                    <Button
-                      key={platform.id}
-                      as="a"
-                      href={release.page}
-                      size="lg"
-                      variant="outline"
-                      className="w-full sm:w-auto"
-                    >
-                      <platform.icon stroke={2} />
-                      {platform.name}
-                    </Button>
-                  ),
-                )}
+                {platforms.map((platform) => (
+                  <Button
+                    key={platform.id}
+                    as="a"
+                    href={`/thank-you?platform=${platform.id}`}
+                    size="lg"
+                    variant={platform.id === "windows" ? "primary" : "outline"}
+                    className="w-full sm:w-auto"
+                  >
+                    <platform.icon stroke={2} />
+                    {platform.name}
+                  </Button>
+                ))}
               </div>
 
               <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-muted-foreground tabular">
