@@ -4,10 +4,12 @@ import { Section } from "@/components/layout/section";
 import { Reveal } from "@/components/ui/reveal";
 import { WindowFrame } from "@/components/ui/window-frame";
 import { screens } from "@/data/screens";
+import { useThemeMode } from "@/lib/use-theme";
 import { cn } from "@/lib/utils";
 
 export function Showcase() {
   const [activeId, setActiveId] = useState(screens[0].id);
+  const mode = useThemeMode();
   const active = screens.find((screen) => screen.id === activeId);
   const position = screens.findIndex((s) => s.id === active.id) + 1;
 
@@ -46,7 +48,7 @@ export function Showcase() {
       </div>
 
       <Reveal as="figure" delay={120} className="mx-auto mt-9 max-w-5xl">
-        <WindowFrame key={active.id} src={active.image} alt={active.alt} className="rise" />
+        <WindowFrame key={active.id} src={active.image[mode]} alt={active.alt} className="rise" />
         <figcaption className="mt-5 flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 text-sm">
           <span className="font-medium text-foreground">{active.title}</span>
           <span className="font-mono text-xs text-muted-foreground tabular">

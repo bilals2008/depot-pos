@@ -7,10 +7,12 @@ import {
 import { Button } from "@/components/ui/button";
 import { WindowFrame } from "@/components/ui/window-frame";
 import { formatSize } from "@/lib/release";
+import { useThemeMode } from "@/lib/use-theme";
 import { site } from "@/lib/site";
 
 export function Hero({ release }) {
   const size = formatSize(release.size);
+  const mode = useThemeMode();
 
   return (
     <section id="top" className="border-b border-border">
@@ -40,7 +42,7 @@ export function Hero({ release }) {
           </p>
 
           <div className="rise mt-8 flex w-full flex-col items-center gap-2.5 sm:w-auto sm:flex-row">
-            <Button as="a" href={release.url} size="lg" className="w-full sm:w-auto">
+            <Button as="a" href="/thank-you?platform=windows" size="lg" className="w-full sm:w-auto">
               <IconDownload stroke={2} />
               Download for Windows
             </Button>
@@ -73,7 +75,7 @@ export function Hero({ release }) {
 
         <div className="rise mx-auto mt-12 max-w-5xl sm:mt-16">
           <WindowFrame
-            src="/screenshots/dashboard.avif"
+            src={`/screenshots/${mode}/dashboard.avif`}
             alt={`${site.name} home screen with shortcuts to a new sale, returns, inventory, sales history, reports and stock history`}
           />
         </div>

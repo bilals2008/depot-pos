@@ -4,15 +4,31 @@ import { useEffect, useState } from "react";
 // stale value kept the new light theme hidden. Only a fresh choice counts now.
 const STORAGE_KEY = "orion-theme";
 
-function currentTheme() {
+function readMode() {
   return document.documentElement.classList.contains("dark") ? "dark" : "light";
+}
+
+/** Current mode, kept in step when the toggle changes the html class. */
+export function useThemeMode() {
+  const [mode, setMode] = useState(readMode);
+
+  useEffect(() => {
+    const observer = new MutationObserver(() => setMode(readMode()));
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  return mode;
 }
 
 export function useTheme() {
   const [theme, setTheme] = useState("light");
 
   useEffect(() => {
-    setTheme(currentTheme());
+    setTheme(readMode());
   }, []);
 
   function toggle() {
