@@ -11,8 +11,8 @@ name: Release
 #   Windows  NSIS .exe
 #   macOS    universal .dmg and .app, for Intel and Apple silicon
 #   Linux    .AppImage, .deb and .rpm
-# Each job uploads its files to the same GitHub release, and the release
-# stays a draft until a person publishes it.
+# Each job uploads its files to the same GitHub release, and the release is
+# published at once, with that version's notes from WHATS_NEW.md as the body.
 #
 # workflow_dispatch rebuilds a tag by hand when a build has to be repeated.
 
@@ -82,10 +82,20 @@ jobs:
           sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file \
             libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev patchelf
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Read this version's notes
+        id: notes
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="${{ inputs.tag || github.ref_name }}"
+          body="$(node scripts/release-notes.mjs "$tag")"
+          {
+            echo 'body<<WHATS_NEW_EOF'
+            echo "$body"
+            echo 'WHATS_NEW_EOF'
+          } >> "$GITHUB_OUTPUT"
 
-      - name: Build the installers and upload them to the release
+      - name: Build the installers and publish the release
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -93,7 +103,7 @@ jobs:
           tagName: ${{ inputs.tag || github.ref_name }}
           releaseName: "Orion Orbit ${{ inputs.tag || github.ref_name }}"
           # WHATS_NEW.md is written for people, so it is the release body.
-          releaseBody: "Installers for Windows, macOS and Linux are attached below. See WHATS_NEW.md for the full notes."
-          releaseDraft: true
+          releaseBody: ${{ steps.notes.outputs.body }}
+          releaseDraft: false
           prerelease: false
           args: ${{ matrix.args }}
